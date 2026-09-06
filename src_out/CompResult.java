@@ -30,7 +30,7 @@ public class CompResult {
         if (LangUtil.isTruthy(Compiler.packagePath)) {
             packageStr = Extensions.operAdd(Extensions.operAdd("package ", Compiler.packagePath), ";\n\n");
         }
-        return Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(packageStr, startTemplate), "\n"), out), endTemplate);
+        return Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(packageStr, Precompiler.globalImports), startTemplate), "\n"), out), endTemplate);
     }
     public String getLineMapJSON() {
         var out = "{";

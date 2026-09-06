@@ -43,6 +43,7 @@ class JavaBB {
         }
     }
     public static void precompileAll() {
+        Precompiler.reset();
         for (var path : LangUtil.asIterable(codeMap)) {
             var className = Extensions.operGetIndex(path.split("\\."), 0);
             Extensions.operSetIndex(codeMap, path, Precompiler.precompileFile(className, Extensions.operGetIndex(codeMap, path)));
@@ -95,7 +96,7 @@ class JavaBB {
         var argv = new ArrayList<String>();
         for (var arg : LangUtil.asIterable(args)) {
             if (LangUtil.isTruthy(Extensions.operIn(arg, LangUtil.listOf("-v", "--version")))) {
-                LangUtil.println(Extensions.operAdd(Extensions.operAdd("JavaButBetter v", ("0.7.7")), ""));
+                LangUtil.println(Extensions.operAdd(Extensions.operAdd("JavaButBetter v", ("0.7.8")), ""));
                 LangUtil.exit();
             }
             else if (LangUtil.isTruthy(Extensions.operIn(arg, LangUtil.listOf("-V", "--verbose")))) {
@@ -110,7 +111,7 @@ class JavaBB {
         }
         var compDir = LangUtil.isTruthy(argv) ? (Extensions.operGetIndex(argv, 0)) : ("src");
         var outDir = LangUtil.isTruthy(Extensions.operGt(Extensions.len(argv), 1)) ? (Extensions.operGetIndex(argv, 1)) : (Extensions.operAdd(compDir, "_out"));
-        if (LangUtil.isTruthy(verbose)) { LangUtil.println(Extensions.operAdd(Extensions.operAdd("--- JavaButBetter v", ("0.7.7")), " ---")); }
+        if (LangUtil.isTruthy(verbose)) { LangUtil.println(Extensions.operAdd(Extensions.operAdd("--- JavaButBetter v", ("0.7.8")), " ---")); }
         if (LangUtil.isTruthy(verbose)) { LangUtil.println(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd("Compiling directory \"", (compDir)), "\" to \""), (outDir)), "\"")); }
         if (LangUtil.isTruthy(!LangUtil.isTruthy(new File(outDir).exists()))) { new File(outDir).mkdirs(); }
         if (LangUtil.isTruthy(verbose)) { LangUtil.println("\nCompiling Builtins (Extensions, LangUtil)..."); }

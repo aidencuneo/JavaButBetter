@@ -12,7 +12,6 @@ string startTemplate = ""
 string endTemplate = ""
 string packagePath = ""
 LinkedHashMap[string, Class] classes = LinkedHashMap[.]()
-HashMap[string, Alias] aliases = {}
 HashMap[string, Int] locals = {} // name -> scope
 LinkedHashMap[Int, Int] lineMap = LinkedHashMap[.]()
 
@@ -30,10 +29,8 @@ CompResult compileFile(string className, string code):
 
     // Reset class data
     classes = LinkedHashMap[.]()
-    // aliases = {}
     locals = {}
     lineMap = LinkedHashMap[.]()
-    // aliases.put("len", new Alias(Tokeniser.tokLine("LangUtil.len")))
 
     nextTempVar = 0
     defaultStatic = false
@@ -45,9 +42,6 @@ CompResult compileFile(string className, string code):
     for i in len(lines)
         cl = getOrCreateClass(currentClass)
         tok = Tokeniser.tokLine(lines[i], true)
-
-        // if currentClass != "LangUtil" && currentClass != "Extensions"
-        //     println tok
 
         // Nothing in the line?
         next if !tok
@@ -99,9 +93,6 @@ CompResult compileFile(string className, string code):
         lastIndent = indent
         lastScope = scope
 
-        // if currentClass != "LangUtil" && currentClass != "Extensions"
-        //     println tok
-
     // After the final line of a class, reset indentation
     cl = getOrCreateClass(currentClass)
 
@@ -137,8 +128,14 @@ string compileStatement(ArrayList[Token] tok, string out):
     // Imports
     elif startTok == Token.Type.IMPORT
         importStr = "import "
-        importStr += t.value for t in tok[1:]
-        startTemplate += importStr + ";\n"
+
+        // Global?
+        if tok and tok[1].type == Token.Type.GLOBAL
+            importStr += t.value for t in tok[2:]
+            Precompiler.globalImports += importStr + ";\n"
+        else
+            importStr += t.value for t in tok[1:]
+            startTemplate += importStr + ";\n"
 
     // Options
     elif startTok == Token.Type.OPTION
@@ -165,10 +162,10 @@ string compileStatement(ArrayList[Token] tok, string out):
         tokens = tok[f + 1:]
 
         if tokens
-            aliases.put(name, Alias(tokens, args))
+            Precompiler.aliases.put(name, Alias(tokens, args))
         else
             // Delete alias if no tokens were provided
-            aliases.remove(name) if name in aliases
+            Precompiler.aliases.remove(name) if name in Precompiler.aliases
 
         // println name + " = " + args + ", " + tokens
 

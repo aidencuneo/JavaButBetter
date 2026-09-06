@@ -3,8 +3,12 @@ import java.util.*;
 
 public class Precompiler {
     public static ArrayList<RegexRule> regexRules = new ArrayList<>();
-    static {
-        
+    public static HashMap<String, Alias> aliases = (new HashMap<>(Map.ofEntries()));
+    public static String globalImports = "";
+    public static void reset() {
+        regexRules = new ArrayList<>();
+        aliases = (new HashMap<>(Map.ofEntries()));
+        globalImports = "";
     }
     public static String precompileFile(String className, String code) {
         var lines = Tokeniser.splitFile(code);

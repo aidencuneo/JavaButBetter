@@ -9,7 +9,6 @@ public class Compiler {
     public static String endTemplate = "";
     public static String packagePath = "";
     public static LinkedHashMap<String, Class> classes = new LinkedHashMap<>();
-    public static HashMap<String, Alias> aliases = (new HashMap<>(Map.ofEntries()));
     public static HashMap<String, Integer> locals = (new HashMap<>(Map.ofEntries()));
     public static LinkedHashMap<Integer, Integer> lineMap = new LinkedHashMap<>();
     public static int nextTempVar = 0;
@@ -84,8 +83,14 @@ public class Compiler {
         }
         else if (LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.IMPORT))) {
             var importStr = "import ";
-            for (var t : LangUtil.asIterable(LangUtil.slice(tok, 1, null, 1))) { importStr = Extensions.operAdd(importStr, (t.value)); }
-            startTemplate = Extensions.operAdd(startTemplate, (Extensions.operAdd(importStr, ";\n")));
+            if (LangUtil.isTruthy((LangUtil.isTruthy(tok)) ? (Extensions.operEq(Extensions.operGetIndex(tok, 1).type, Token.Type.GLOBAL)) : (tok))) {
+                for (var t : LangUtil.asIterable(LangUtil.slice(tok, 2, null, 1))) { importStr = Extensions.operAdd(importStr, (t.value)); }
+                Precompiler.globalImports = Extensions.operAdd(Precompiler.globalImports, (Extensions.operAdd(importStr, ";\n")));
+            }
+            else {
+                for (var t : LangUtil.asIterable(LangUtil.slice(tok, 1, null, 1))) { importStr = Extensions.operAdd(importStr, (t.value)); }
+                startTemplate = Extensions.operAdd(startTemplate, (Extensions.operAdd(importStr, ";\n")));
+            }
         }
         else if (LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.OPTION))) {
             if (LangUtil.isTruthy(Extensions.operLt(Extensions.len(tok), 2))) {
@@ -106,10 +111,10 @@ public class Compiler {
             }
             var tokens = LangUtil.slice(tok, Extensions.operAdd(f, 1), null, 1);
             if (LangUtil.isTruthy(tokens)) {
-                aliases.put(name, new Alias(tokens, args));
+                Precompiler.aliases.put(name, new Alias(tokens, args));
             }
             else {
-                if (LangUtil.isTruthy(Extensions.operIn(name, aliases))) { aliases.remove(name); }
+                if (LangUtil.isTruthy(Extensions.operIn(name, Precompiler.aliases))) { Precompiler.aliases.remove(name); }
             }
         }
         else if (LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.REGEX))) {

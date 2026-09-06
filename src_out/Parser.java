@@ -45,8 +45,8 @@ public class Parser {
                     Extensions.operEq(t.value, "_");
                 }
                 tok.set(i, t);
-                if (LangUtil.isTruthy(Compiler.aliases.containsKey(t.value))) {
-                    var alias = Compiler.aliases.get(t.value);
+                if (LangUtil.isTruthy(Precompiler.aliases.containsKey(t.value))) {
+                    var alias = Precompiler.aliases.get(t.value);
                     var aliasTokens = alias.tokens;
                     var hasArgs = (LangUtil.isTruthy(!LangUtil.isTruthy(!LangUtil.isTruthy(alias.args)))) ? (Extensions.operEq(nextTok.type, Token.Type.EXPR)) : (!LangUtil.isTruthy(!LangUtil.isTruthy(alias.args)));
                     tok.remove(i);

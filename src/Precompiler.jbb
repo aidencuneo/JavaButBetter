@@ -2,25 +2,14 @@ public static class Precompiler
 
 // These fields persist for all files
 ArrayList[RegexRule] regexRules = ArrayList[.]()
+HashMap[string, Alias] aliases = {}
+string globalImports = ""
 
-static
-    ...
-
-    // Built-in regex rules (temporary)
-
-    // // Python f-strings
-    // regexRules.add(RegexRule(
-    //     "f(\".*)\\{([^\\{\\}]+)\\}(.*?\")",
-    //     "$1\" + ($2) + \"$3",
-    //     "pre",
-    // ))
-
-    // // JavaScript template strings
-    // regexRules.add(RegexRule(
-    //     "(`.*?)\\$\\{(.+)\\}(.*?`)",
-    //     "$1\" + ($2) + \"$3",
-    //     "pre'",
-    // ))
+reset:
+    // Reset variables between reruns of the whole project
+    regexRules = ArrayList[.]()
+    aliases = {}
+    globalImports = ""
 
 string precompileFile(string className, string code):
     lines = Tokeniser.splitFile(code)
@@ -63,7 +52,6 @@ bool precompileStatement(ArrayList[Token] tok):
 
         pair = tok[f].value[1:-1]
         pairTok = Tokeniser.tokLine(pair)
-        // println pairTok
 
         // Not enough tokens in the expression?
         if len(pairTok) < 2

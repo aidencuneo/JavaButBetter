@@ -11,11 +11,11 @@ HashMap[string, int] hs3 = {}
 HashMap[bool, bool] hs4 = {}
 HashMap[ArrayList[bool], HashMap[double, float]] hs5 = {}
 
-string s = ""
-int i = 0
-float f = 0f
-bool b = false
-double d = 0.0
+// string s = ""
+// int i = 0
+// float f = 0f
+// bool b = false
+// double d = 0.0
 
 // int i = 0
 // string var = "something123"

@@ -53,6 +53,7 @@ public class Token {
         INSTANCE ,
         PACKAGE ,
         IMPORT ,
+        GLOBAL ,
         CLASS ,
         ENUM ,
         ALIAS ,
@@ -237,6 +238,9 @@ public class Token {
         }
         else if (LangUtil.isTruthy((LangUtil.isTruthy(Extensions.operEq(v, "import"))) ? (Extensions.operEq(v, "import")) : ((LangUtil.isTruthy(Extensions.operEq(v, "include"))) ? (Extensions.operEq(v, "include")) : ((LangUtil.isTruthy(Extensions.operEq(v, "require"))) ? (Extensions.operEq(v, "require")) : (Extensions.operEq(v, "use")))))) {
             t = Type.IMPORT;
+        }
+        else if (LangUtil.isTruthy(Extensions.operEq(v, "global"))) {
+            t = Type.GLOBAL;
         }
         else if (LangUtil.isTruthy(Extensions.operEq(v, "class"))) {
             t = Type.CLASS;

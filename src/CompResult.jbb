@@ -32,7 +32,7 @@ string getCompiledCode:
     if Compiler.packagePath
         packageStr = "package " + Compiler.packagePath + ";\n\n"
 
-    return packageStr + startTemplate + "\n" + out + endTemplate
+    return packageStr + Precompiler.globalImports + startTemplate + "\n" + out + endTemplate
 
 string getLineMapJSON:
     // Get offset from start template

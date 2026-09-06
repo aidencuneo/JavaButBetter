@@ -46,12 +46,12 @@ ArrayList[Token] convertIdentifiers(ArrayList[Token] tok):
             tok.set(i, t)
 
             // // Aliases
-            // for k in Compiler.aliases.keySet()
+            // for k in Precompiler.aliases.keySet()
             //     println k
-            //     println Compiler.aliases.get(k).tokens
+            //     println Precompiler.aliases.get(k).tokens
 
-            if Compiler.aliases.containsKey(t.value)
-                let alias = Compiler.aliases.get(t.value)
+            if Precompiler.aliases.containsKey(t.value)
+                let alias = Precompiler.aliases.get(t.value)
                 aliasTokens = alias.tokens
                 hasArgs = !!alias.args && nextTok.type == Token.Type.EXPR
 

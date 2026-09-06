@@ -49,6 +49,7 @@ enum Type
     INSTANCE,
     PACKAGE,
     IMPORT,
+    GLOBAL,
     CLASS,
     ENUM,
     ALIAS,
@@ -194,6 +195,8 @@ static Token fromString(string v, Token.Type lastToken):
         t = Type.PACKAGE
     elif v == "import" || v == "include" || v == "require" || v == "use"
         t = Type.IMPORT
+    elif v == "global"
+        t = Type.GLOBAL
     elif v == "class"
         t = Type.CLASS
     elif v == "enum"

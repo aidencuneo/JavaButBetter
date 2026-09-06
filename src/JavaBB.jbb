@@ -1,4 +1,4 @@
-alias VERSION = "0.7.7"
+alias VERSION = "0.7.8"
 
 import java.nio.file.*
 import java.nio.file.StandardWatchEventKinds
@@ -41,6 +41,9 @@ readAllToMap(string folder):
             codeMap[path] = readFile(path)
 
 precompileAll:
+    // Reset precompiler
+    Precompiler.reset()
+
     for path in codeMap
         className = path.split("\\.")[0]
         codeMap[path] = Precompiler.precompileFile(className, codeMap[path])

@@ -1,7 +1,6 @@
-- Add global imports (adds imports to every file)
-- Make sure Extensions and LangUtil work from other packages
-- Add global aliases
+- Move alias and [global import (?)] logic to Precompiler
 - Add global regex and regex keys (?)
+- Make sure Extensions and LangUtil work from other packages
 - Add modules that you can import
     - import jbb.requests.*
     - res = JavaBB.class.getClassLoader().getResource("lib/requests.jbb")
@@ -14,6 +13,8 @@
 
 
 Done:
+- Add global imports (adds imports to every file)
+- Make aliases global
 - Allow primitive types inside type arguments
     - HashMap[string, int] instead of HashMap[String, Int]
 - Fix line map

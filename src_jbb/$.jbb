@@ -3,4 +3,5 @@ regex (
     "REALLY_SPECIFIC_UPPERCASE"
 )
 
+import global java.util.List
 alias something5 = "a string"

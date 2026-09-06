@@ -30,7 +30,7 @@ CompResult compileFile(string className, string code):
 
     // Reset class data
     classes = LinkedHashMap[.]()
-    aliases = {}
+    // aliases = {}
     locals = {}
     lineMap = LinkedHashMap[.]()
     // aliases.put("len", new Alias(Tokeniser.tokLine("LangUtil.len")))
@@ -1355,7 +1355,6 @@ string compileTypeArgs(ArrayList[Token] tok):
 
             // Compile remaining tokens as an expression
             out += compileExpr(buffer) + typeArgs + ", "
-            println "<" + buffer + "::" + typeArgs + "::" + out + ">......."
             buffer.clear()
         else
             // Perform conversions from primitives to classes (Java primitives to Java classes)

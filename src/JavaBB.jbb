@@ -6,7 +6,7 @@ import java.net.URISyntaxException
 
 static class JavaBB
 
-HashMap[string, string] codeMap = {}
+LinkedHashMap[string, string] codeMap = LinkedHashMap[.]()
 CompResult extensionsRes = null
 CompResult langUtilRes = null
 
@@ -29,7 +29,10 @@ string readFile(string path):
         ret ""
 
 readAllToMap(string folder):
-    for name in File(folder).list()
+    files = File(folder).list()
+    Arrays.sort(files)
+
+    for name in files
         path = f"{folder}/{name}"
 
         if File(path).isDirectory()

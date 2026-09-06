@@ -28,6 +28,7 @@ main:
         5: {"a": 1, "b": 2, "c": 3},
         10: {"z": 3, "y": 2, "x": 1},
     }[5]
+    println something5
 
     dict = {"a": 1, "b": 2, "c": 3}
     println dict

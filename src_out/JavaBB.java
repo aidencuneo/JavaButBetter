@@ -5,7 +5,7 @@ import java.nio.file.StandardWatchEventKinds;
 import java.net.URISyntaxException;
 
 class JavaBB {
-    public static HashMap<String, String> codeMap = (new HashMap<>(Map.ofEntries()));
+    public static LinkedHashMap<String, String> codeMap = new LinkedHashMap<>();
     public static CompResult extensionsRes = null;
     public static CompResult langUtilRes = null;
     public static boolean writeTo(String path, String text) {
@@ -30,7 +30,9 @@ class JavaBB {
         }
     }
     public static void readAllToMap(String folder) {
-        for (var name : LangUtil.asIterable(new File(folder).list())) {
+        var files = new File(folder).list();
+        Arrays.sort(files);
+        for (var name : LangUtil.asIterable(files)) {
             var path = Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd("", (folder)), "/"), (name)), "");
             if (LangUtil.isTruthy(new File(path).isDirectory())) {
                 if (LangUtil.isTruthy(!((boolean) Extensions.operEq(new File(path).getName(), ".jbbmap")))) { readAllToMap(path); }

@@ -1,5 +1,6 @@
 - Add only
     - only Var.gameStarted -> return if !Var.gameStarted
+- Add p5's random function
 - Move alias and [global import (?)] logic to Precompiler
 - Add global regex and regex keys (?)
 - Make sure Extensions and LangUtil work from other packages

@@ -1,6 +1,8 @@
 - Add only
     - only Var.gameStarted -> return if !Var.gameStarted
 - Add p5's random function
+- Add $ to function definitions
+    - Check arguments to determine set or get
 - Move alias and [global import (?)] logic to Precompiler
 - Add global regex and regex keys (?)
 - Make sure Extensions and LangUtil work from other packages
@@ -12,6 +14,7 @@
     - split, join, capitalise (capitalize), title, upper, lower
     - basically every method in python strings
 - JBB VSCode extension
+    - Syntax highlighting for next and println
 
 
 

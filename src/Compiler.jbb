@@ -449,6 +449,17 @@ string compileStatement(ArrayList[Token] tok, string out):
 
         out += ";"
 
+    elif startTok == Token.Type.DEL && len(tok) > 1
+        // del var[index]
+        if tok[-1].type == Token.Type.SQUARE_EXPR && len(tok) > 2
+            indexExpr = tok[-1].value[1:-1]
+            index = compileExpr(Tokeniser.tokLine(indexExpr))
+            out += "Extensions.operDel(" + compileExpr(tok[1:-1]) + ", " + index + ");"
+
+        // del var
+        else
+            out += "Extensions.operDel(" + compileExpr(tok[1:]) + ");"
+
     elif len(tok) == 1 && startTok == Token.Type.BREAK
         out += "break;"
 

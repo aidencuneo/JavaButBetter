@@ -318,6 +318,16 @@ public class Compiler {
             }
             out = Extensions.operAdd(out, (";"));
         }
+        else if (LangUtil.isTruthy((LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.DEL))) ? (Extensions.operGt(Extensions.len(tok), 1)) : (Extensions.operEq(startTok, Token.Type.DEL)))) {
+            if (LangUtil.isTruthy((LangUtil.isTruthy(Extensions.operEq(Extensions.operGetIndex(tok, Extensions.operUnarySub(1)).type, Token.Type.SQUARE_EXPR))) ? (Extensions.operGt(Extensions.len(tok), 2)) : (Extensions.operEq(Extensions.operGetIndex(tok, Extensions.operUnarySub(1)).type, Token.Type.SQUARE_EXPR)))) {
+                var indexExpr = LangUtil.slice(Extensions.operGetIndex(tok, Extensions.operUnarySub(1)).value, 1, Extensions.operUnarySub(1), 1);
+                var index = compileExpr(Tokeniser.tokLine(indexExpr));
+                out = Extensions.operAdd(out, (Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd("Extensions.operDel(", compileExpr(LangUtil.slice(tok, 1, Extensions.operUnarySub(1), 1))), ", "), index), ");")));
+            }
+            else {
+                out = Extensions.operAdd(out, (Extensions.operAdd(Extensions.operAdd("Extensions.operDel(", compileExpr(LangUtil.slice(tok, 1, null, 1))), ");")));
+            }
+        }
         else if (LangUtil.isTruthy((LangUtil.isTruthy(Extensions.operEq(Extensions.len(tok), 1))) ? (Extensions.operEq(startTok, Token.Type.BREAK)) : (Extensions.operEq(Extensions.len(tok), 1)))) {
             out = Extensions.operAdd(out, ("break;"));
         }

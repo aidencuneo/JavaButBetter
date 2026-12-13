@@ -34,6 +34,7 @@ public class Token {
         DECREMENT ,
         INLINE ,
         RETURN ,
+        DEL ,
         BREAK ,
         CONTINUE ,
         PASS ,
@@ -182,6 +183,9 @@ public class Token {
         }
         else if (LangUtil.isTruthy((LangUtil.isTruthy(Extensions.operEq(v, "ret"))) ? (Extensions.operEq(v, "ret")) : (Extensions.operEq(v, "return")))) {
             t = Type.RETURN;
+        }
+        else if (LangUtil.isTruthy(Extensions.operEq(v, "del"))) {
+            t = Type.DEL;
         }
         else if (LangUtil.isTruthy(Extensions.operEq(v, "break"))) {
             t = Type.BREAK;

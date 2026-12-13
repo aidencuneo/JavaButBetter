@@ -30,6 +30,7 @@ enum Type
     DECREMENT,
     INLINE,
     RETURN,
+    DEL,
     BREAK,
     CONTINUE,
     PASS,
@@ -158,6 +159,8 @@ static Token fromString(string v, Token.Type lastToken):
         t = Type.INLINE
     elif v == "ret" || v == "return"
         t = Type.RETURN
+    elif v == "del"
+        t = Type.DEL
     elif v == "break"
         t = Type.BREAK
     elif v == "continue" || v == "next"

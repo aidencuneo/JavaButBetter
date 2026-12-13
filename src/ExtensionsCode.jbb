@@ -12,6 +12,7 @@ regex (
 
 **** Extensions_FILE_START **** `
 use java.util.stream.*
+use java.util.regex.Pattern
 use java.nio.file.Path
 
 public static class Extensions
@@ -57,6 +58,19 @@ char operGetIndex(string s, int i):
 [TK, TV] TV operSetIndex(Map[TK, TV] v, TK key, TV value):
     v.put(key, value)
     ret value
+
+// del
+[T] operDel(Collection[T] value):
+    value.clear()
+
+[K, V] operDel(Map[K, V] value):
+    value.clear()
+
+[T] operDel(List[T] v, int i):
+    v.remove(LangUtil.indexConvert(i, v.size()))
+
+[K, V] operDel(Map[K, V] v, K key):
+    v.remove(key)
 
 // ==
 bool operEq(string a, string b):
@@ -326,6 +340,10 @@ long operMod(long a, long b):
 
 double operMod(double a, double b):
     inline(return a % b;)
+
+bool operMod(string a, string b):
+    ret a is b if a is null or b is null
+    inline(return a.matches("(?s)" + Pattern.quote(b).replace("*", "\\\\E.*\\\\Q"));)
 
 // <<
 int operShl(int a, int b):

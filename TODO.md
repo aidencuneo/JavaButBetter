@@ -3,14 +3,8 @@
     - "=>" for one line or an indented block for multiple lines
     - Allow multiple values, else (default)
     - Type specific conditions with something like "| int n, n < 1 => ..."
-- Add matches operator
-    - str matches "*.jbb" -> str.endsWith(".jbb")
-    - str % "*.jbb" might be better, but I could keep the syntax above to have a verbose/explicit version? decide later
-- Add del var
-    - Usually compiles to var.remove(x) when using [x], or var = null or equivalent
 - Move alias and [global import (?)] logic to Precompiler
 - Add global regex and regex keys (?)
-- Make sure Extensions and LangUtil work from other packages
 - Add modules that you can import
     - import jbb.requests.*
     - res = JavaBB.class.getClassLoader().getResource("lib/requests.jbb")
@@ -24,6 +18,10 @@
 
 
 Done:
+- Add del var
+    - Usually compiles to var.remove(x) when using [x], or var.clear() or equivalent
+- Add wildcard overload for strings
+    - str % "*.jbb" -> str.endsWith(".jbb")
 - Add $ to function definitions
     - Check arguments to determine set or get
 - Add only
@@ -33,6 +31,7 @@ Done:
 - Add p5 inspired random function
 - Add string / string for joining paths
     - Use the path class, so paths resolve correctly
+- Make sure Extensions and LangUtil work from other packages
 - Add global imports (adds imports to every file)
 - Make aliases global
 - Allow primitive types inside type arguments

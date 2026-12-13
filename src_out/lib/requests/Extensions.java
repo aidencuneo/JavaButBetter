@@ -1,6 +1,7 @@
 import java.io.*;
 import java.util.*;
 import java.util.stream.*;
+import java.util.regex.Pattern;
 import java.nio.file.Path;
 
 public class Extensions {
@@ -42,6 +43,18 @@ public class Extensions {
     public static <TK, TV> TV operSetIndex(Map<TK, TV> v, TK key, TV value) {
         v.put(key, value);
         return value;
+    }
+    public static <T> void operDel(Collection<T> value) {
+        value.clear();
+    }
+    public static <K, V> void operDel(Map<K, V> value) {
+        value.clear();
+    }
+    public static <T> void operDel(List<T> v, int i) {
+        v.remove(LangUtil.indexConvert(i, v.size()));
+    }
+    public static <K, V> void operDel(Map<K, V> v, K key) {
+        v.remove(key);
     }
     public static boolean operEq(String a, String b) {
         if (LangUtil.isTruthy(a == null)) { return b == null; }
@@ -286,6 +299,10 @@ public class Extensions {
     }
     public static double operMod(double a, double b) {
         return a % b;
+    }
+    public static boolean operMod(String a, String b) {
+        if (LangUtil.isTruthy((LangUtil.isTruthy(a == null)) ? (a == null) : (b == null))) { return a == b; }
+        return a.matches("(?s)" + Pattern.quote(b).replace("*", "\\E.*\\Q"));
     }
     public static int operShl(int a, int b) {
         return a << b;

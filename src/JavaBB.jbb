@@ -34,13 +34,12 @@ readAllToMap(string folder):
 
     // Files only
     for name in files
-        path = f"{folder}/{name}"
-        // TODO: change to path = folder / name
+        path = folder / name
         codeMap[path] = readFile(path) if not File(path).isDirectory()
 
     // Folders
     for name in files
-        path = f"{folder}/{name}"
+        path = folder / name
         readAllToMap(path) if File(path).isDirectory() and name != ".jbbmap"
 
 precompileAll:
@@ -58,14 +57,14 @@ compileAndWriteAll(string compDir, string outDir):
 
     for path in codeMap
         name = File(path)$name
-        barePath = path[len(compDir):]
+        barePath = "" + Path.of(compDir).relativize(Path.of(path))
         barePathNoExt = barePath.split("\\.")[0]
         className = name.split("\\.")[0]
         code = codeMap[path]
 
         // Regular file (copy filename)
         if not name.endsWith(".jbb")
-            writeTo(f"{outDir}/{barePath}", code)
+            writeTo(outDir / barePath, code)
             next
 
         // Compile this file (must be .jbb)
@@ -108,13 +107,13 @@ compileAndWriteAll(string compDir, string outDir):
 
 writeBuiltins(string folder, string compDir, string outDir):
     relFolder = Path.of(compDir).relativize(Path.of(folder))
-    outFolder = Path.of(outDir).resolve(relFolder)
+    outFolder = outDir / ("" + relFolder)
 
     ext = extensionsRes[folder]
     lang = langUtilRes[folder]
 
-    writeTo(f"{outFolder}/Extensions.java", ext$compiledCode)
-    writeTo(f"{outFolder}/LangUtil.java", lang$compiledCode)
+    writeTo(outFolder / "Extensions.java", ext$compiledCode)
+    writeTo(outFolder / "LangUtil.java", lang$compiledCode)
 
 writeStdLibModule(string path, string toPath):
     res = inline(JavaBB.class.getClassLoader().getResource(path))
@@ -127,8 +126,8 @@ writeStdLibModule(string path, string toPath):
     writeTo(toPath, readFile(path))
 
 writeFullStdLib(string outDir):
-    dir = outDir + "/jbb/requests"
-    writeStdLibModule("lib/requests/Requests.java", f"{dir}/Requests.java")
+    dir = outDir / "jbb/requests"
+    writeStdLibModule("lib/requests/Requests.java", dir / "Requests.java")
 
 main:
     // read all code into the map as strings

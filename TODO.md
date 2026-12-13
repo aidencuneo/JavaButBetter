@@ -102,7 +102,7 @@ Done:
 - Ensure any expressions which shouldn't have tokens at the end check for not having tokens at the end
     - list[index] should check for [index] being the last token
     - a.b.c() is another case
-- Make functions callable with a space like in ruby
+- Make functions callable with a space like in ruby (x) - not implemented
 - Fix: ArrayList[Token] exprTok = tok[f + 1:]
 - Fix java lambdas (->)
     - Fix ones where arguments have no types ((a, b) -> a + b), or there is only one argument (x -> x)

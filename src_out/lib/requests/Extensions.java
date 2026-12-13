@@ -13,7 +13,37 @@ public class Extensions {
         for (var x : LangUtil.asIterable(v)) { ++ c; }
         return c;
     }
+    public static <T> int len(Collection<T> v) {
+        return v.size();
+    }
+    public static <K, V> int len(Map<K, V> m) {
+        return m.size();
+    }
     public static <T> int len(T[] v) {
+        return v.length;
+    }
+    public static int len(byte[] v) {
+        return v.length;
+    }
+    public static int len(short[] v) {
+        return v.length;
+    }
+    public static int len(int[] v) {
+        return v.length;
+    }
+    public static int len(long[] v) {
+        return v.length;
+    }
+    public static int len(float[] v) {
+        return v.length;
+    }
+    public static int len(double[] v) {
+        return v.length;
+    }
+    public static int len(char[] v) {
+        return v.length;
+    }
+    public static int len(boolean[] v) {
         return v.length;
     }
     public static char operGetIndex(String s, int i) {
@@ -21,6 +51,38 @@ public class Extensions {
         return s.charAt(i);
     }
     public static <T> T operGetIndex(T[] v, int i) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i];
+    }
+    public static byte operGetIndex(byte[] v, int i) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i];
+    }
+    public static short operGetIndex(short[] v, int i) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i];
+    }
+    public static int operGetIndex(int[] v, int i) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i];
+    }
+    public static long operGetIndex(long[] v, int i) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i];
+    }
+    public static float operGetIndex(float[] v, int i) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i];
+    }
+    public static double operGetIndex(double[] v, int i) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i];
+    }
+    public static char operGetIndex(char[] v, int i) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i];
+    }
+    public static boolean operGetIndex(boolean[] v, int i) {
         i = LangUtil.indexConvert(i, v.length);
         return v[i];
     }
@@ -32,6 +94,47 @@ public class Extensions {
         return v.get(key);
     }
     public static <T> T operSetIndex(T[] v, int i, T value) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i] = value;
+    }
+    public static byte operSetIndex(byte[] v, int i, byte value) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i] = value;
+    }
+    public static byte operSetIndex(byte[] v, int i, int value) {
+        return operSetIndex(v, i, ((byte) value));
+    }
+    public static short operSetIndex(short[] v, int i, short value) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i] = value;
+    }
+    public static short operSetIndex(short[] v, int i, int value) {
+        return operSetIndex(v, i, ((short) value));
+    }
+    public static int operSetIndex(int[] v, int i, int value) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i] = value;
+    }
+    public static long operSetIndex(long[] v, int i, long value) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i] = value;
+    }
+    public static float operSetIndex(float[] v, int i, float value) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i] = value;
+    }
+    public static double operSetIndex(double[] v, int i, double value) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i] = value;
+    }
+    public static char operSetIndex(char[] v, int i, char value) {
+        i = LangUtil.indexConvert(i, v.length);
+        return v[i] = value;
+    }
+    public static char operSetIndex(char[] v, int i, int value) {
+        return operSetIndex(v, i, ((char) value));
+    }
+    public static boolean operSetIndex(boolean[] v, int i, boolean value) {
         i = LangUtil.indexConvert(i, v.length);
         return v[i] = value;
     }

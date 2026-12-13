@@ -3,11 +3,11 @@ import java.util.*;
 
 public class Precompiler {
     public static ArrayList<RegexRule> regexRules = new ArrayList<>();
-    public static HashMap<String, Alias> aliases = (new HashMap<>(Map.ofEntries()));
+    public static HashMap<String, Alias> aliases = (new HashMap<>(LangUtil.mapOf()));
     public static String globalImports = "";
     public static void reset() {
         regexRules = new ArrayList<>();
-        aliases = (new HashMap<>(Map.ofEntries()));
+        aliases = (new HashMap<>(LangUtil.mapOf()));
         globalImports = "";
     }
     public static String precompileFile(String className, String code) {

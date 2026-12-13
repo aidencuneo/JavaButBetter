@@ -6,8 +6,8 @@ import java.net.URISyntaxException;
 
 class JavaBB {
     public static LinkedHashMap<String, String> codeMap = new LinkedHashMap<>();
-    public static HashMap<String, CompResult> extensionsRes = (new HashMap<>(Map.ofEntries()));
-    public static HashMap<String, CompResult> langUtilRes = (new HashMap<>(Map.ofEntries()));
+    public static HashMap<String, CompResult> extensionsRes = (new HashMap<>(LangUtil.mapOf()));
+    public static HashMap<String, CompResult> langUtilRes = (new HashMap<>(LangUtil.mapOf()));
     public static boolean writeTo(String path, String text) {
         if (LangUtil.isTruthy((LangUtil.isTruthy(new File(path).getParentFile())) ? (!LangUtil.isTruthy(new File(path).getParentFile().exists())) : (new File(path).getParentFile()))) {
             new File(path).getParentFile().mkdirs();
@@ -52,8 +52,8 @@ class JavaBB {
         }
     }
     public static void compileAndWriteAll(String compDir, String outDir) {
-        langUtilRes = (new HashMap<>(Map.ofEntries()));
-        extensionsRes = (new HashMap<>(Map.ofEntries()));
+        langUtilRes = (new HashMap<>(LangUtil.mapOf()));
+        extensionsRes = (new HashMap<>(LangUtil.mapOf()));
         var lastFolder = "";
         for (var path : LangUtil.asIterable(codeMap)) {
             var name = new File(path).getName();

@@ -9,7 +9,7 @@ public class Compiler {
     public static String endTemplate = "";
     public static String packagePath = "";
     public static LinkedHashMap<String, Class> classes = new LinkedHashMap<>();
-    public static HashMap<String, Integer> locals = (new HashMap<>(Map.ofEntries()));
+    public static HashMap<String, Integer> locals = (new HashMap<>(LangUtil.mapOf()));
     public static LinkedHashMap<Integer, Integer> lineMap = new LinkedHashMap<>();
     public static int nextTempVar = 0;
     public static int indent = 0;
@@ -21,7 +21,7 @@ public class Compiler {
         startTemplate = "import java.io.*;\nimport java.util.*;\n";
         endTemplate = "";
         classes = new LinkedHashMap<>();
-        locals = (new HashMap<>(Map.ofEntries()));
+        locals = (new HashMap<>(LangUtil.mapOf()));
         lineMap = new LinkedHashMap<>();
         nextTempVar = 0;
         defaultStatic = false;
@@ -242,6 +242,9 @@ public class Compiler {
         }
         else if (LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.CATCH))) {
             out = Extensions.operAdd(out, ("catch ("));
+            if (LangUtil.isTruthy((LangUtil.isTruthy(Extensions.operGt(Extensions.len(tok), 2))) ? (Extensions.operEq(Extensions.operGetIndex(tok, Extensions.operUnarySub(1)).type, Token.Type.ID)) : (Extensions.operGt(Extensions.len(tok), 2)))) {
+                declareLocal(Extensions.operGetIndex(tok, Extensions.operUnarySub(1)).value, Extensions.operAdd(scope, 1));
+            }
             var s = "";
             for (var t : LangUtil.asIterable(LangUtil.slice(tok, 1, null, 1))) { s = Extensions.operAdd(s, (Extensions.operAdd(t.value, " "))); }
             s = s.trim();
@@ -609,7 +612,7 @@ public class Compiler {
                     oper = Extensions.operGetIndex(tok, f).value;
                     rhs = compileExpr(LangUtil.slice(tok, Extensions.operAdd(f, 1), f2, 1));
                     tok = LangUtil.slice(tok, Extensions.operAdd(f, 1), null, 1);
-                    var operName = (LangUtil.isTruthy(Extensions.operGetIndex((new HashMap<>(Map.ofEntries(Map.entry(">", "Gt"), Map.entry(">=", "Ge"), Map.entry("<", "Lt"), Map.entry("<=", "Le")))), oper))) ? (Extensions.operGetIndex((new HashMap<>(Map.ofEntries(Map.entry(">", "Gt"), Map.entry(">=", "Ge"), Map.entry("<", "Lt"), Map.entry("<=", "Le")))), oper)) : ("");
+                    var operName = (LangUtil.isTruthy(Extensions.operGetIndex((new HashMap<>(LangUtil.mapOf(new AbstractMap.SimpleEntry<>(">", "Gt"), new AbstractMap.SimpleEntry<>(">=", "Ge"), new AbstractMap.SimpleEntry<>("<", "Lt"), new AbstractMap.SimpleEntry<>("<=", "Le")))), oper))) ? (Extensions.operGetIndex((new HashMap<>(LangUtil.mapOf(new AbstractMap.SimpleEntry<>(">", "Gt"), new AbstractMap.SimpleEntry<>(">=", "Ge"), new AbstractMap.SimpleEntry<>("<", "Lt"), new AbstractMap.SimpleEntry<>("<=", "Le")))), oper)) : ("");
                     Extensions.operShl(stack, Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd("Extensions.oper", operName), "("), lhs), ", "), rhs), ")"));
                 }
                 for (var elem : LangUtil.asIterable(stack)) { out = Extensions.operAdd(out, (Extensions.operAdd(elem, " && "))); }

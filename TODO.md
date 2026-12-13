@@ -1,3 +1,4 @@
+- Add support for "for k, v in map"
 - Add match statements and expressions
     - Use "|" or "case"
     - "=>" for one line or an indented block for multiple lines

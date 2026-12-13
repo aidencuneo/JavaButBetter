@@ -596,14 +596,14 @@ string compileDictExpr(ArrayList[Token] tok):
             lhs = compileExpr(buffer[:f_colon])
             rhs = compileExpr(buffer[f_colon + 1:])
 
-            out += "Map.entry(" + lhs + ", " + rhs + "), "
+            out += "new AbstractMap.SimpleEntry<>(" + lhs + ", " + rhs + "), "
             buffer.clear()
         else
             buffer << t
 
     out += compileExpr(buffer)
     out = out[:-2] while out.endsWith(", ")
-    return "Map.ofEntries(" + out + ")"
+    return "LangUtil.mapOf(" + out + ")"
 
 string compileDictExpr(string expr):
     return compileDictExpr(Tokeniser.tokLine(expr))
@@ -1142,10 +1142,10 @@ string compileExpr(ArrayList[Token] tok, bool nested):
             // Default expression is var
             expr = varname if !expr
 
-            out += "LangUtil.arrstream(LangUtil.asIterable(" + iterable + "))"
+            out += "new ArrayList<>(LangUtil.arrstream(LangUtil.asIterable(" + iterable + "))"
             out += ".filter(" + varname + " -> LangUtil.isTruthy(" + cond + "))" if cond
             out += ".map(" + varname + " -> (" + expr + "))"
-            out += ".toList()"
+            out += ".toList())"
 
         // Range
         elif findTokenType(tok, Token.Type.RANGE) != -1

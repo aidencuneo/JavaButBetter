@@ -3,6 +3,13 @@
     - "=>" for one line or an indented block for multiple lines
     - Allow multiple values, else (default)
     - Type specific conditions with something like "| int n, n < 1 => ..."
+- Add pattern statements to repeat code with changing aliases
+    - Something like:
+    pattern TYPE = [byte, short, int, long, float, double, char, bool]
+    TYPE operGetIndex(TYPE[] v, int i):
+        i = LangUtil.indexConvert(i, v.length)
+        inline(return v[i];)
+    pattern end
 - Move alias and [global import (?)] logic to Precompiler
 - Add global regex and regex keys (?)
 - Add modules that you can import

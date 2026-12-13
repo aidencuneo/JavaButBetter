@@ -95,6 +95,12 @@ string roundstr(double v):
 [T] List[T] listOf(T ... args):
     return ArrayList[.](Arrays.asList(args))
 
+@SafeVarargs
+inline(public static <K, V> HashMap<K, V> mapOf(Map.Entry<K, V>... entries))
+    result = HashMap[K, V]()
+    result.put(entry.getKey(), entry.getValue()) for entry in entries
+    ret result
+
 // arrstream
 [T] Stream[T] arrstream(T[] v):
     ret Arrays.stream(v)
@@ -232,7 +238,11 @@ bool isTruthy(string v):
     ret false if v is null
     inline(return v.length > 0;)
 
-[T] bool isTruthy(List[T] v):
+[T] bool isTruthy(Collection[T] v):
+    ret false if v is null
+    inline(return !v.isEmpty();)
+
+[K, V] bool isTruthy(Map[K, V] v):
     ret false if v is null
     inline(return !v.isEmpty();)
 
@@ -242,7 +252,8 @@ bool isTruthy(object v):
         if (v instanceof Integer x) return x != 0;
         if (v instanceof Double x) return x != 0;
         if (v instanceof String x) return x == null ? false : !x.isEmpty();
-        if (v instanceof List x) return x == null ? false : !x.isEmpty();
+        if (v instanceof Collection x) return x == null ? false : !x.isEmpty();
+        if (v instanceof Map x) return x == null ? false : !x.isEmpty();
         return v != null;
     )
 
@@ -270,78 +281,82 @@ char[] asIterable(string s):
 
 // slice (string)
 string slice(string s, int start, int end, int step):
-    start = indexConvert(start, s.length())
-    end = indexConvert(end, s.length())
+    ret "" if s is null or step == 0
+    start = sliceIndex(start, s.length(), step)
+    end = sliceIndex(end, s.length(), step)
 
     if step == 1
-        return s.substring(start, end)
+        return s.substring(start, Math.max(start, end))
 
     newStr = ""
-    inline(for (int i = start; step > 0 ? (i < end) : (i > end); i += step))
-        newStr += s.charAt(i)
+    inline(for (long i = start; step > 0 ? (i < end) : (i > end); i += step))
+        newStr += s.charAt(i as int)
     ret newStr
 
 string slice(string s, Null start, Null end, int step):
+    ret "" if s is null
     return slice(s, step > 0 ? 0 : s.length() - 1, step > 0 ? s.length() : -s.length() - 1, step)
 
 string slice(string s, Null start, int end, int step):
+    ret "" if s is null
     return slice(s, step > 0 ? 0 : s.length() - 1, end, step)
 
 string slice(string s, int start, Null end, int step):
-    return slice(s, start, step > 0 ? s.length() : -1, step)
-
-// slice (ArrayList)
-[T] ArrayList[T] slice(ArrayList[T] v, int start, int end, int step):
-    start = indexConvert(start, v.size())
-    end = indexConvert(end, v.size())
-    return ArrayList[.](v.subList(start, end))
-
-[T] ArrayList[T] slice(ArrayList[T] v, Null start, Null end, int step):
-    return slice(v, step > 0 ? 0 : v.size() - 1, step > 0 ? v.size() : -v.size() - 1, step)
-
-[T] ArrayList[T] slice(ArrayList[T] v, Null start, int end, int step):
-    return slice(v, step > 0 ? 0 : v.size() - 1, end, step)
-
-[T] ArrayList[T] slice(ArrayList[T] v, int start, Null end, int step):
-    return slice(v, start, step > 0 ? v.size() : -1, step)
+    ret "" if s is null
+    return slice(s, start, step > 0 ? s.length() : -s.length() - 1, step)
 
 // slice (List)
 [T] ArrayList[T] slice(List[T] v, int start, int end, int step):
-    start = indexConvert(start, v.size())
-    end = indexConvert(end, v.size())
+    ret ArrayList[T]() if v is null or step == 0
+    start = sliceIndex(start, v.size(), step)
+    end = sliceIndex(end, v.size(), step)
 
     lst = ArrayList[T]()
-    inline(for (int i = start; step > 0 ? (i < end) : (i > end); i += step))
-        lst.add(v.get(i))
+    inline(for (long i = start; step > 0 ? (i < end) : (i > end); i += step))
+        lst.add(v.get(i as int))
     ret lst
 
 [T] ArrayList[T] slice(List[T] v, Null start, Null end, int step):
+    ret ArrayList[T]() if v is null
     return slice(v, step > 0 ? 0 : v.size() - 1, step > 0 ? v.size() : -v.size() - 1, step)
 
 [T] ArrayList[T] slice(List[T] v, Null start, int end, int step):
+    ret ArrayList[T]() if v is null
     return slice(v, step > 0 ? 0 : v.size() - 1, end, step)
 
 [T] ArrayList[T] slice(List[T] v, int start, Null end, int step):
-    return slice(v, start, step > 0 ? v.size() : -1, step)
+    ret ArrayList[T]() if v is null
+    return slice(v, start, step > 0 ? v.size() : -v.size() - 1, step)
 
 // slice (array)
 [T] ArrayList[T] slice(T[] v, int start, int end, int step):
-    start = indexConvert(start, v.length)
-    end = indexConvert(end, v.length)
+    ret ArrayList[T]() if v is null or step == 0
+    start = sliceIndex(start, v.length, step)
+    end = sliceIndex(end, v.length, step)
 
     lst = ArrayList[T]()
-    inline(for (int i = start; step > 0 ? (i < end) : (i > end); i += step))
-        lst.add(v[i])
+    inline(for (long i = start; step > 0 ? (i < end) : (i > end); i += step))
+        lst.add(v[i as int])
     ret lst
 
 [T] ArrayList[T] slice(T[] v, Null start, Null end, int step):
+    ret ArrayList[T]() if v is null
     return slice(v, step > 0 ? 0 : v.length - 1, step > 0 ? v.length : -v.length - 1, step)
 
 [T] ArrayList[T] slice(T[] v, Null start, int end, int step):
+    ret ArrayList[T]() if v is null
     return slice(v, step > 0 ? 0 : v.length - 1, end, step)
 
 [T] ArrayList[T] slice(T[] v, int start, Null end, int step):
-    return slice(v, start, step > 0 ? v.length : -1, step)
+    ret ArrayList[T]() if v is null
+    return slice(v, start, step > 0 ? v.length : -v.length - 1, step)
+
+// sliceIndex (helper function)
+int sliceIndex(int index, int size, int step):
+    index = indexConvert(index, size)
+    low = -1 if step < 0 else 0
+    high = size - 1 if step < 0 else size
+    ret Math.max(low, Math.min(index, high))
 
 // indexConvert (helper function)
 int indexConvert(int index, int size):

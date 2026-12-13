@@ -429,7 +429,7 @@ public class Compiler {
                 if (LangUtil.isTruthy(Extensions.operEq(f_colon, Extensions.operUnarySub(1)))) { continue; }
                 var lhs = compileExpr(LangUtil.slice(buffer, null, f_colon, 1));
                 var rhs = compileExpr(LangUtil.slice(buffer, Extensions.operAdd(f_colon, 1), null, 1));
-                out = Extensions.operAdd(out, (Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd("Map.entry(", lhs), ", "), rhs), "), ")));
+                out = Extensions.operAdd(out, (Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd("new AbstractMap.SimpleEntry<>(", lhs), ", "), rhs), "), ")));
                 buffer.clear();
             }
             else {
@@ -438,7 +438,7 @@ public class Compiler {
         }
         out = Extensions.operAdd(out, (compileExpr(buffer)));
         while (LangUtil.isTruthy(out.endsWith(", "))) { out = LangUtil.slice(out, null, Extensions.operUnarySub(2), 1); }
-        return Extensions.operAdd(Extensions.operAdd("Map.ofEntries(", out), ")");
+        return Extensions.operAdd(Extensions.operAdd("LangUtil.mapOf(", out), ")");
     }
     public static String compileDictExpr(String expr) {
         return compileDictExpr(Tokeniser.tokLine(expr));
@@ -822,10 +822,10 @@ public class Compiler {
                 }
                 var iterable = compileExpr(tok);
                 if (LangUtil.isTruthy(!LangUtil.isTruthy(expr))) { expr = varname; }
-                out = Extensions.operAdd(out, (Extensions.operAdd(Extensions.operAdd("LangUtil.arrstream(LangUtil.asIterable(", iterable), "))")));
+                out = Extensions.operAdd(out, (Extensions.operAdd(Extensions.operAdd("new ArrayList<>(LangUtil.arrstream(LangUtil.asIterable(", iterable), "))")));
                 if (LangUtil.isTruthy(cond)) { out = Extensions.operAdd(out, (Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(".filter(", varname), " -> LangUtil.isTruthy("), cond), "))"))); }
                 out = Extensions.operAdd(out, (Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(".map(", varname), " -> ("), expr), "))")));
-                out = Extensions.operAdd(out, (".toList()"));
+                out = Extensions.operAdd(out, (".toList())"));
             }
             else if (LangUtil.isTruthy(!((boolean) Extensions.operEq(findTokenType(tok, Token.Type.RANGE), Extensions.operUnarySub(1))))) {
                 out = Extensions.operAdd(out, (compileRange(tok)));

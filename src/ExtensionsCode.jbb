@@ -26,7 +26,37 @@ int len(string s):
     ++c for x in v
     ret c
 
-inline(public static <T> int len(T[] v))
+[T] int len(Collection[T] v):
+    ret v.size()
+
+[K, V] int len(Map[K, V] m):
+    ret m.size()
+
+[T] int len(T[] v):
+    ret v.length
+
+int len(byte[] v):
+    ret v.length
+
+int len(short[] v):
+    ret v.length
+
+int len(int[] v):
+    ret v.length
+
+int len(long[] v):
+    ret v.length
+
+int len(float[] v):
+    ret v.length
+
+int len(double[] v):
+    ret v.length
+
+int len(char[] v):
+    ret v.length
+
+int len(bool[] v):
     ret v.length
 
 // getIndex
@@ -35,6 +65,38 @@ char operGetIndex(string s, int i):
     ret s.charAt(i)
 
 [T] T operGetIndex(T[] v, int i):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i];)
+
+byte operGetIndex(byte[] v, int i):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i];)
+
+short operGetIndex(short[] v, int i):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i];)
+
+int operGetIndex(int[] v, int i):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i];)
+
+long operGetIndex(long[] v, int i):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i];)
+
+float operGetIndex(float[] v, int i):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i];)
+
+double operGetIndex(double[] v, int i):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i];)
+
+char operGetIndex(char[] v, int i):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i];)
+
+bool operGetIndex(bool[] v, int i):
     i = LangUtil.indexConvert(i, v.length)
     inline(return v[i];)
 
@@ -47,6 +109,47 @@ char operGetIndex(string s, int i):
 
 // setIndex
 [T] T operSetIndex(T[] v, int i, T value):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i] = value;)
+
+byte operSetIndex(byte[] v, int i, byte value):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i] = value;)
+
+byte operSetIndex(byte[] v, int i, int value):
+    ret operSetIndex(v, i, value as byte)
+
+short operSetIndex(short[] v, int i, short value):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i] = value;)
+
+short operSetIndex(short[] v, int i, int value):
+    ret operSetIndex(v, i, value as short)
+
+int operSetIndex(int[] v, int i, int value):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i] = value;)
+
+long operSetIndex(long[] v, int i, long value):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i] = value;)
+
+float operSetIndex(float[] v, int i, float value):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i] = value;)
+
+double operSetIndex(double[] v, int i, double value):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i] = value;)
+
+char operSetIndex(char[] v, int i, char value):
+    i = LangUtil.indexConvert(i, v.length)
+    inline(return v[i] = value;)
+
+char operSetIndex(char[] v, int i, int value):
+    ret operSetIndex(v, i, value as char)
+
+bool operSetIndex(bool[] v, int i, bool value):
     i = LangUtil.indexConvert(i, v.length)
     inline(return v[i] = value;)
 

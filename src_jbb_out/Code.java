@@ -9,7 +9,7 @@ public class Code {
     public static HashMap<Boolean, Boolean> hs4 = (new HashMap<>(Map.ofEntries()));
     public static HashMap<ArrayList<Boolean>, HashMap<Double, Float>> hs5 = (new HashMap<>(Map.ofEntries()));
     public static String getTitle() {
-        var v = LangUtil.listOf(1, 2, 3);
+        var v = (new HashMap<>(Map.ofEntries(Map.entry(0, "what"), Map.entry(5, null))));
         LangUtil.println(v);
         Extensions.operDel(v, 0);
         LangUtil.println(v);

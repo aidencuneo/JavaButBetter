@@ -24,7 +24,7 @@ HashMap[ArrayList[bool], HashMap[double, float]] hs5 = {}
 // bool something(x, y) => x instof y
 
 string $title:
-    v = [1, 2, 3]
+    v = {0: "what", 5: null}
     println v
     del v[0]
     println v

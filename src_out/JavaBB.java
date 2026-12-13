@@ -33,11 +33,11 @@ class JavaBB {
         var files = new File(folder).list();
         Arrays.sort(files);
         for (var name : LangUtil.asIterable(files)) {
-            var path = Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd("", (folder)), "/"), (name)), "");
+            var path = Extensions.operDiv(folder, name);
             if (LangUtil.isTruthy(!LangUtil.isTruthy(new File(path).isDirectory()))) { Extensions.operSetIndex(codeMap, path, readFile(path)); }
         }
         for (var name : LangUtil.asIterable(files)) {
-            var path = Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd("", (folder)), "/"), (name)), "");
+            var path = Extensions.operDiv(folder, name);
             if (LangUtil.isTruthy((LangUtil.isTruthy(new File(path).isDirectory())) ? (!((boolean) Extensions.operEq(name, ".jbbmap"))) : (new File(path).isDirectory()))) { readAllToMap(path); }
         }
     }
@@ -54,12 +54,12 @@ class JavaBB {
         var lastFolder = "";
         for (var path : LangUtil.asIterable(codeMap)) {
             var name = new File(path).getName();
-            var barePath = LangUtil.slice(path, Extensions.len(compDir), null, 1);
+            var barePath = Extensions.operAdd("", Path.of(compDir).relativize(Path.of(path)));
             var barePathNoExt = Extensions.operGetIndex(barePath.split("\\."), 0);
             var className = Extensions.operGetIndex(name.split("\\."), 0);
             var code = Extensions.operGetIndex(codeMap, path);
             if (LangUtil.isTruthy(!LangUtil.isTruthy(name.endsWith(".jbb")))) {
-                writeTo(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd("", (outDir)), "/"), (barePath)), ""), code);
+                writeTo(Extensions.operDiv(outDir, barePath), code);
                 continue;
             }
             var folder = new File(path).getParent();
@@ -89,11 +89,11 @@ class JavaBB {
     }
     public static void writeBuiltins(String folder, String compDir, String outDir) {
         var relFolder = Path.of(compDir).relativize(Path.of(folder));
-        var outFolder = Path.of(outDir).resolve(relFolder);
+        var outFolder = Extensions.operDiv(outDir, (Extensions.operAdd("", relFolder)));
         var ext = Extensions.operGetIndex(extensionsRes, folder);
         var lang = Extensions.operGetIndex(langUtilRes, folder);
-        writeTo(Extensions.operAdd(Extensions.operAdd("", (outFolder)), "/Extensions.java"), ext.getCompiledCode());
-        writeTo(Extensions.operAdd(Extensions.operAdd("", (outFolder)), "/LangUtil.java"), lang.getCompiledCode());
+        writeTo(Extensions.operDiv(outFolder, "Extensions.java"), ext.getCompiledCode());
+        writeTo(Extensions.operDiv(outFolder, "LangUtil.java"), lang.getCompiledCode());
     }
     public static void writeStdLibModule(String path, String toPath) {
         var res = JavaBB.class.getClassLoader().getResource(path);
@@ -106,8 +106,8 @@ class JavaBB {
         writeTo(toPath, readFile(path));
     }
     public static void writeFullStdLib(String outDir) {
-        var dir = Extensions.operAdd(outDir, "/jbb/requests");
-        writeStdLibModule("lib/requests/Requests.java", Extensions.operAdd(Extensions.operAdd("", (dir)), "/Requests.java"));
+        var dir = Extensions.operDiv(outDir, "jbb/requests");
+        writeStdLibModule("lib/requests/Requests.java", Extensions.operDiv(dir, "Requests.java"));
     }
     public static void main(String[] args) {
         var verbose = false;
@@ -115,7 +115,7 @@ class JavaBB {
         var argv = new ArrayList<String>();
         for (var arg : LangUtil.asIterable(args)) {
             if (LangUtil.isTruthy(Extensions.operIn(arg, LangUtil.listOf("-v", "--version")))) {
-                LangUtil.println(Extensions.operAdd(Extensions.operAdd("JavaButBetter v", ("0.7.9")), ""));
+                LangUtil.println(Extensions.operAdd(Extensions.operAdd("JavaButBetter v", ("0.7.10")), ""));
                 LangUtil.exit();
             }
             else if (LangUtil.isTruthy(Extensions.operIn(arg, LangUtil.listOf("-V", "--verbose")))) {
@@ -130,7 +130,7 @@ class JavaBB {
         }
         var compDir = LangUtil.isTruthy(argv) ? (Extensions.operGetIndex(argv, 0)) : ("src");
         var outDir = LangUtil.isTruthy(Extensions.operGt(Extensions.len(argv), 1)) ? (Extensions.operGetIndex(argv, 1)) : (Extensions.operAdd(compDir, "_out"));
-        if (LangUtil.isTruthy(verbose)) { LangUtil.println(Extensions.operAdd(Extensions.operAdd("--- JavaButBetter v", ("0.7.9")), " ---")); }
+        if (LangUtil.isTruthy(verbose)) { LangUtil.println(Extensions.operAdd(Extensions.operAdd("--- JavaButBetter v", ("0.7.10")), " ---")); }
         if (LangUtil.isTruthy(verbose)) { LangUtil.println(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(Extensions.operAdd("Compiling directory \"", (compDir)), "\" to \""), (outDir)), "\"")); }
         if (LangUtil.isTruthy(!LangUtil.isTruthy(new File(outDir).exists()))) { new File(outDir).mkdirs(); }
         if (LangUtil.isTruthy(verbose)) { LangUtil.println(Extensions.operAdd(Extensions.operAdd("\nReading all files in ", (compDir)), "...")); }

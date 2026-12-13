@@ -13,7 +13,7 @@ public class CompResult {
         this.lineMap = lineMap;
     }
     public boolean hasCode() {
-        for (var c : LangUtil.asIterable(classes)) { if (LangUtil.isTruthy(Extensions.operGetIndex(classes, c).code)) { return true; } }
+        for (var c : LangUtil.asIterable(classes)) { if (LangUtil.isTruthy(Extensions.operGetIndex(classes, c).code.strip())) { return true; } }
         return false;
     }
     public String getCompiledCode() {

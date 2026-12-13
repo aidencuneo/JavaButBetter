@@ -35,6 +35,47 @@ exit:
 [T] statNullCheck(T value, Consumer[T] cons):
     cons.accept(value) if value != null
 
+// random
+double random:
+    inline(return Math.random();)
+
+double random(double max):
+    inline(return Math.random() * max;)
+
+double random(double min, double max):
+    if min > max
+        temp = min
+        min = max
+        max = temp
+    inline(return min + Math.random() * (max - min);)
+
+[T] T random(List[T] choices):
+    ret null if not choices
+    inline(return choices.get((int) (Math.random() * choices.size()));)
+
+[T] T random(T[] choices):
+    ret null if not choices
+    inline(return choices[(int) (Math.random() * choices.length)];)
+
+[T] T random(Iterable[T] choices):
+    ret null if not choices
+    ret random(choices.iterator())
+
+[T] T random(Iterator[T] choices):
+    ret null if choices is null or not choices.hasNext()
+    res = choices.next()
+    count = 1
+
+    while choices.hasNext()
+        item = choices.next()
+        res = item if random(++count) < 1
+
+    ret res
+
+[K, V] K random(Map[K, V] choices):
+    ret null if choices is null
+    ret random(choices.keySet())
+
 // round
 double round(double v, int places):
     inline(return Math.round(v * Math.pow(10, places)) / Math.pow(10, places);)
@@ -188,6 +229,7 @@ bool isTruthy(string v):
     inline(return !v.isEmpty();)
 
 [T] bool isTruthy(T[] v):
+    ret false if v is null
     inline(return v.length > 0;)
 
 [T] bool isTruthy(List[T] v):

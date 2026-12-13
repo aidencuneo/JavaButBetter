@@ -37,6 +37,7 @@ enum Type
     ELIF,
     ELSE,
     UNLESS,
+    ONLY,
     WHILE,
     UNTIL,
     FOR,
@@ -171,6 +172,8 @@ static Token fromString(string v, Token.Type lastToken):
         t = Type.ELSE
     elif v == "unless"
         t = Type.UNLESS
+    elif v == "only"
+        t = Type.ONLY
     elif v == "while"
         t = Type.WHILE
     elif v == "until"

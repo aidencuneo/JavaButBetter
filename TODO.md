@@ -1,8 +1,13 @@
-- Add only
-    - only Var.gameStarted -> return if !Var.gameStarted
-- Add p5's random function
+- Add match statements and expressions
+    - Use "|" or "case"
+    - "=>" for one line or an indented block for multiple lines
+    - Allow multiple values, else (default)
+    - Type specific conditions with something like "| int n, n < 1 => ..."
 - Add $ to function definitions
     - Check arguments to determine set or get
+- Add matches operator
+    - str matches "*.jbb" -> str.endsWith(".jbb")
+    - str % "*.jbb" might be better, but I could keep the syntax above to have a verbose/explicit version? decide later
 - Move alias and [global import (?)] logic to Precompiler
 - Add global regex and regex keys (?)
 - Make sure Extensions and LangUtil work from other packages
@@ -14,11 +19,19 @@
     - split, join, capitalise (capitalize), title, upper, lower
     - basically every method in python strings
 - JBB VSCode extension
-    - Syntax highlighting for next and println
+    - Syntax highlighting for: next, continue, break, println, try, catch, ret, isnt, only
+
 
 
 
 Done:
+- Add only
+    - only condition -> return if condition is false
+    - only condition else value -> return value if condition is false
+- Fixed bug that always wrote $.java to the output directory
+- Add p5 inspired random function
+- Add string / string for joining paths
+    - Use the path class, so paths resolve correctly
 - Add global imports (adds imports to every file)
 - Make aliases global
 - Allow primitive types inside type arguments

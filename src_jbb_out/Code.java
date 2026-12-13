@@ -8,6 +8,9 @@ public class Code {
     public static HashMap<String, Integer> hs3 = (new HashMap<>(Map.ofEntries()));
     public static HashMap<Boolean, Boolean> hs4 = (new HashMap<>(Map.ofEntries()));
     public static HashMap<ArrayList<Boolean>, HashMap<Double, Float>> hs5 = (new HashMap<>(Map.ofEntries()));
+    public static void earlyExit() {
+        if (!LangUtil.isTruthy(gameStarted)) return;
+    }
     public static void main(String[] args) {
         LangUtil.println(Extensions.operGetIndex((new HashMap<>(Map.ofEntries(Map.entry(5, (new HashMap<>(Map.ofEntries(Map.entry("a", 1), Map.entry("b", 2), Map.entry("c", 3))))), Map.entry(10, (new HashMap<>(Map.ofEntries(Map.entry("z", 3), Map.entry("y", 2), Map.entry("x", 1)))))))), 5));
         LangUtil.println("a string");

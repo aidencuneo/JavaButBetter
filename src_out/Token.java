@@ -41,6 +41,7 @@ public class Token {
         ELIF ,
         ELSE ,
         UNLESS ,
+        ONLY ,
         WHILE ,
         UNTIL ,
         FOR ,
@@ -202,6 +203,9 @@ public class Token {
         }
         else if (LangUtil.isTruthy(Extensions.operEq(v, "unless"))) {
             t = Type.UNLESS;
+        }
+        else if (LangUtil.isTruthy(Extensions.operEq(v, "only"))) {
+            t = Type.ONLY;
         }
         else if (LangUtil.isTruthy(Extensions.operEq(v, "while"))) {
             t = Type.WHILE;

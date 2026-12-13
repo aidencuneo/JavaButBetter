@@ -25,6 +25,46 @@ public class LangUtil {
     public static <T> void statNullCheck(T value, Consumer<T> cons) {
         if (LangUtil.isTruthy(!((boolean) Extensions.operEq(value, null)))) { cons.accept(value); }
     }
+    public static double random() {
+        return Math.random();
+    }
+    public static double random(double max) {
+        return Math.random() * max;
+    }
+    public static double random(double min, double max) {
+        if (LangUtil.isTruthy(Extensions.operGt(min, max))) {
+            var temp = min;
+            min = max;
+            max = temp;
+        }
+        return min + Math.random() * (max - min);
+    }
+    public static <T> T random(List<T> choices) {
+        if (LangUtil.isTruthy(!LangUtil.isTruthy(choices))) { return null; }
+        return choices.get((int) (Math.random() * choices.size()));
+    }
+    public static <T> T random(T[] choices) {
+        if (LangUtil.isTruthy(!LangUtil.isTruthy(choices))) { return null; }
+        return choices[(int) (Math.random() * choices.length)];
+    }
+    public static <T> T random(Iterable<T> choices) {
+        if (LangUtil.isTruthy(!LangUtil.isTruthy(choices))) { return null; }
+        return LangUtil.random(choices.iterator());
+    }
+    public static <T> T random(Iterator<T> choices) {
+        if (LangUtil.isTruthy((LangUtil.isTruthy(choices == null)) ? (choices == null) : (!LangUtil.isTruthy(choices.hasNext())))) { return null; }
+        var res = choices.next();
+        var count = 1;
+        while (LangUtil.isTruthy(choices.hasNext())) {
+            var item = choices.next();
+            if (LangUtil.isTruthy(Extensions.operLt(LangUtil.random(++ count), 1))) { res = item; }
+        }
+        return res;
+    }
+    public static <K, V> K random(Map<K, V> choices) {
+        if (LangUtil.isTruthy(choices == null)) { return null; }
+        return LangUtil.random(choices.keySet());
+    }
     public static double round(double v, int places) {
         return Math.round(v * Math.pow(10, places)) / Math.pow(10, places);
     }
@@ -157,6 +197,7 @@ public class LangUtil {
         return !v.isEmpty();
     }
     public static <T> boolean isTruthy(T[] v) {
+        if (LangUtil.isTruthy(v == null)) { return false; }
         return v.length > 0;
     }
     public static <T> boolean isTruthy(List<T> v) {

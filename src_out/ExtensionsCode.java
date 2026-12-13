@@ -5,6 +5,7 @@ public class ExtensionsCode {
     public static CompResult get() {
         return Compiler.compileFile("Extensions", """
 use java.util.stream.*
+use java.nio.file.Path
 
 public static class Extensions
 
@@ -305,6 +306,9 @@ long operDiv(long a, long b):
 
 double operDiv(double a, double b):
     inline(return a / b;)
+
+string operDiv(string a, string b):
+    inline(return "" + Path.of(a).resolve(b);)
 
 // %
 int operMod(int a, int b):

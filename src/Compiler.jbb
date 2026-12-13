@@ -320,6 +320,14 @@ string compileStatement(ArrayList[Token] tok, string out):
             // Declare local (inside the for loop)
             declareLocal(varname, scope + 1)
 
+    // Only
+    elif startTok == Token.Type.ONLY && len(tok) > 1
+        f = findTokenType(tok, Token.Type.ELSE)
+        cond = compileExpr(tok[1:f]) if f != -1 else compileExpr(tok[1:])
+        out += "if (!LangUtil.isTruthy(" + cond + ")) return"
+        out += " " + compileExpr(tok[f + 1:]) if f != -1
+        out += ";"
+
     // Try
     elif startTok == Token.Type.TRY
         out += "try "
@@ -993,6 +1001,7 @@ string compileExpr(ArrayList[Token] tok, bool nested):
                 name = "Extensions." + name
 
             elif name in [
+                "random",
                 "round",
                 "roundstr",
                 "sum",

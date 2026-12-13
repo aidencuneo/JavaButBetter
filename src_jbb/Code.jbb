@@ -23,6 +23,9 @@ HashMap[ArrayList[bool], HashMap[double, float]] hs5 = {}
 // string setVar(string value) => var = value
 // bool something(x, y) => x instof y
 
+earlyExit:
+    only gameStarted
+
 main:
     println {
         5: {"a": 1, "b": 2, "c": 3},

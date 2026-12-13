@@ -15,7 +15,7 @@ CompResult(
     this.lineMap = lineMap
 
 bool hasCode:
-    return true if classes[c].code for c in classes
+    return true if classes[c].code.strip() for c in classes
     return false
 
 string getCompiledCode:

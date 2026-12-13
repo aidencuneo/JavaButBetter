@@ -147,13 +147,6 @@ public class Compiler {
             cl.typeArgs = typeArgs;
             defaultStatic = access.isStatic;
         }
-        else if (LangUtil.isTruthy((LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.ONLY))) ? (Extensions.operGt(Extensions.len(tok), 1)) : (Extensions.operEq(startTok, Token.Type.ONLY)))) {
-            f = findTokenType(tok, Token.Type.ELSE);
-            var cond = LangUtil.isTruthy(!((boolean) Extensions.operEq(f, Extensions.operUnarySub(1)))) ? (compileExpr(LangUtil.slice(tok, 1, f, 1))) : (compileExpr(LangUtil.slice(tok, 1, null, 1)));
-            out = Extensions.operAdd(out, (Extensions.operAdd(Extensions.operAdd("if (!LangUtil.isTruthy(", cond), ")) return")));
-            if (LangUtil.isTruthy(!((boolean) Extensions.operEq(f, Extensions.operUnarySub(1))))) { out = Extensions.operAdd(out, (Extensions.operAdd(" ", compileExpr(LangUtil.slice(tok, Extensions.operAdd(f, 1), null, 1))))); }
-            out = Extensions.operAdd(out, (";"));
-        }
         else if (LangUtil.isTruthy(Extensions.operIn(startTok, LangUtil.listOf(Token.Type.IF, Token.Type.ELIF, Token.Type.ELSE, Token.Type.UNLESS, Token.Type.WHILE, Token.Type.UNTIL)))) {
             if (LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.IF))) { out = Extensions.operAdd(out, ("if (")); }
             if (LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.ELIF))) { out = Extensions.operAdd(out, ("else if (")); }
@@ -232,6 +225,13 @@ public class Compiler {
                 out = Extensions.operAdd(out, (" }"));
                 declareLocal(varname, Extensions.operAdd(scope, 1));
             }
+        }
+        else if (LangUtil.isTruthy((LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.ONLY))) ? (Extensions.operGt(Extensions.len(tok), 1)) : (Extensions.operEq(startTok, Token.Type.ONLY)))) {
+            f = findTokenType(tok, Token.Type.ELSE);
+            var cond = LangUtil.isTruthy(!((boolean) Extensions.operEq(f, Extensions.operUnarySub(1)))) ? (compileExpr(LangUtil.slice(tok, 1, f, 1))) : (compileExpr(LangUtil.slice(tok, 1, null, 1)));
+            out = Extensions.operAdd(out, (Extensions.operAdd(Extensions.operAdd("if (!LangUtil.isTruthy(", cond), ")) return")));
+            if (LangUtil.isTruthy(!((boolean) Extensions.operEq(f, Extensions.operUnarySub(1))))) { out = Extensions.operAdd(out, (Extensions.operAdd(" ", compileExpr(LangUtil.slice(tok, Extensions.operAdd(f, 1), null, 1))))); }
+            out = Extensions.operAdd(out, (";"));
         }
         else if (LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.TRY))) {
             out = Extensions.operAdd(out, ("try "));
@@ -935,6 +935,10 @@ public class Compiler {
         }
         else {
             return "";
+        }
+        if (LangUtil.isTruthy((LangUtil.isTruthy(tok)) ? (Extensions.operEq(Extensions.operGetIndex(tok, Extensions.operUnarySub(1)).type, Token.Type.GET_SET)) : (tok))) {
+            methodName = Extensions.operAdd((LangUtil.isTruthy(Extensions.operEq(args, "()")) ? ("get") : ("set")), StringParser.capitalise(methodName));
+            tok.remove(Extensions.operSub(Extensions.len(tok), 1));
         }
         var returnType = compileType(tok);
         if (LangUtil.isTruthy(!LangUtil.isTruthy(returnType))) { returnType = "void"; }

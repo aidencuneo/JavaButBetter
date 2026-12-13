@@ -1278,6 +1278,11 @@ string compileMethodDef(ArrayList[Token] tok, bool declareLocals):
         // Error! Method name not given
         ret ""
 
+    // Eat get/set ($)
+    if tok and tok[-1].type == Token.Type.GET_SET
+        methodName = ("get" if args == "()" else "set") + StringParser.capitalise(methodName)
+        tok.remove(len(tok) - 1)
+
     // Eat return type
     returnType = compileType(tok)
     returnType = "void" if !returnType

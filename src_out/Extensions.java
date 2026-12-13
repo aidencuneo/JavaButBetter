@@ -1,6 +1,7 @@
 import java.io.*;
 import java.util.*;
 import java.util.stream.*;
+import java.nio.file.Path;
 
 public class Extensions {
     public static int len(String s) {
@@ -273,6 +274,9 @@ public class Extensions {
     }
     public static double operDiv(double a, double b) {
         return a / b;
+    }
+    public static String operDiv(String a, String b) {
+        return "" + Path.of(a).resolve(b);
     }
     public static int operMod(int a, int b) {
         return a % b;

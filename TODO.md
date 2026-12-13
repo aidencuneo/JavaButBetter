@@ -3,11 +3,11 @@
     - "=>" for one line or an indented block for multiple lines
     - Allow multiple values, else (default)
     - Type specific conditions with something like "| int n, n < 1 => ..."
-- Add $ to function definitions
-    - Check arguments to determine set or get
 - Add matches operator
     - str matches "*.jbb" -> str.endsWith(".jbb")
     - str % "*.jbb" might be better, but I could keep the syntax above to have a verbose/explicit version? decide later
+- Add del var
+    - Usually compiles to var.remove(x) when using [x], or var = null or equivalent
 - Move alias and [global import (?)] logic to Precompiler
 - Add global regex and regex keys (?)
 - Make sure Extensions and LangUtil work from other packages
@@ -19,12 +19,13 @@
     - split, join, capitalise (capitalize), title, upper, lower
     - basically every method in python strings
 - JBB VSCode extension
-    - Syntax highlighting for: next, continue, break, println, try, catch, ret, isnt, only
 
 
 
 
 Done:
+- Add $ to function definitions
+    - Check arguments to determine set or get
 - Add only
     - only condition -> return if condition is false
     - only condition else value -> return value if condition is false

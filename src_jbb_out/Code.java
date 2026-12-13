@@ -3,13 +3,13 @@ import java.io.*;
 import java.util.*;
 
 public class Code {
-    public static HashMap<String, Integer> hs = (new HashMap<>(Map.ofEntries()));
-    public static HashMap<String, Integer> hs2 = (new HashMap<>(Map.ofEntries()));
-    public static HashMap<String, Integer> hs3 = (new HashMap<>(Map.ofEntries()));
-    public static HashMap<Boolean, Boolean> hs4 = (new HashMap<>(Map.ofEntries()));
-    public static HashMap<ArrayList<Boolean>, HashMap<Double, Float>> hs5 = (new HashMap<>(Map.ofEntries()));
+    public static HashMap<String, Integer> hs = (new HashMap<>(LangUtil.mapOf()));
+    public static HashMap<String, Integer> hs2 = (new HashMap<>(LangUtil.mapOf()));
+    public static HashMap<String, Integer> hs3 = (new HashMap<>(LangUtil.mapOf()));
+    public static HashMap<Boolean, Boolean> hs4 = (new HashMap<>(LangUtil.mapOf()));
+    public static HashMap<ArrayList<Boolean>, HashMap<Double, Float>> hs5 = (new HashMap<>(LangUtil.mapOf()));
     public static String getTitle() {
-        var v = (new HashMap<>(Map.ofEntries(Map.entry(0, "what"), Map.entry(5, null))));
+        var v = (new HashMap<>(LangUtil.mapOf(new AbstractMap.SimpleEntry<>(0, "what"), new AbstractMap.SimpleEntry<>(5, null))));
         LangUtil.println(v);
         Extensions.operDel(v, 0);
         LangUtil.println(v);
@@ -19,9 +19,9 @@ public class Code {
     }
     public static void main(String[] args) {
         LangUtil.println(getTitle());
-        LangUtil.println(Extensions.operGetIndex((new HashMap<>(Map.ofEntries(Map.entry(5, (new HashMap<>(Map.ofEntries(Map.entry("a", 1), Map.entry("b", 2), Map.entry("c", 3))))), Map.entry(10, (new HashMap<>(Map.ofEntries(Map.entry("z", 3), Map.entry("y", 2), Map.entry("x", 1)))))))), 5));
+        LangUtil.println(Extensions.operGetIndex((new HashMap<>(LangUtil.mapOf(new AbstractMap.SimpleEntry<>(5, (new HashMap<>(LangUtil.mapOf(new AbstractMap.SimpleEntry<>("a", 1), new AbstractMap.SimpleEntry<>("b", 2), new AbstractMap.SimpleEntry<>("c", 3))))), new AbstractMap.SimpleEntry<>(10, (new HashMap<>(LangUtil.mapOf(new AbstractMap.SimpleEntry<>("z", 3), new AbstractMap.SimpleEntry<>("y", 2), new AbstractMap.SimpleEntry<>("x", 1)))))))), 5));
         LangUtil.println("a string");
-        var dict = (new HashMap<>(Map.ofEntries(Map.entry("a", 1), Map.entry("b", 2), Map.entry("c", 3))));
+        var dict = (new HashMap<>(LangUtil.mapOf(new AbstractMap.SimpleEntry<>("a", 1), new AbstractMap.SimpleEntry<>("b", 2), new AbstractMap.SimpleEntry<>("c", 3))));
         LangUtil.println(dict);
         Extensions.operSetIndex(dict, "d", 4);
         LangUtil.println(Extensions.operGetIndex(dict, "d"));

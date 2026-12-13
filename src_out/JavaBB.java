@@ -34,7 +34,9 @@ class JavaBB {
         Arrays.sort(files);
         for (var name : LangUtil.asIterable(files)) {
             var path = Extensions.operDiv(folder, name);
-            if (LangUtil.isTruthy(!LangUtil.isTruthy(new File(path).isDirectory()))) { Extensions.operSetIndex(codeMap, path, readFile(path)); }
+            if (LangUtil.isTruthy(!LangUtil.isTruthy(new File(path).isDirectory()))) {
+                Extensions.operSetIndex(codeMap, path, LangUtil.isTruthy(name.endsWith(".jbb")) ? (readFile(path)) : (""));
+            }
         }
         for (var name : LangUtil.asIterable(files)) {
             var path = Extensions.operDiv(folder, name);
@@ -44,6 +46,7 @@ class JavaBB {
     public static void precompileAll() {
         Precompiler.reset();
         for (var path : LangUtil.asIterable(codeMap)) {
+            if (LangUtil.isTruthy(!LangUtil.isTruthy(path.endsWith(".jbb")))) { continue; }
             var className = Extensions.operGetIndex(path.split("\\."), 0);
             Extensions.operSetIndex(codeMap, path, Precompiler.precompileFile(className, Extensions.operGetIndex(codeMap, path)));
         }
@@ -59,7 +62,14 @@ class JavaBB {
             var className = Extensions.operGetIndex(name.split("\\."), 0);
             var code = Extensions.operGetIndex(codeMap, path);
             if (LangUtil.isTruthy(!LangUtil.isTruthy(name.endsWith(".jbb")))) {
-                writeTo(Extensions.operDiv(outDir, barePath), code);
+                try {
+                    var target = Path.of(Extensions.operDiv(outDir, barePath));
+                    Files.createDirectories(target.getParent());
+                    Files.copy(Path.of(path), target, StandardCopyOption.REPLACE_EXISTING);
+                }
+                catch (IOException e) {
+                    e.printStackTrace();
+                }
                 continue;
             }
             var folder = new File(path).getParent();
@@ -109,6 +119,14 @@ class JavaBB {
         var dir = Extensions.operDiv(outDir, "jbb/requests");
         writeStdLibModule("lib/requests/Requests.java", Extensions.operDiv(dir, "Requests.java"));
     }
+    public static void registerWatchDirs(File dir, WatchService watcher) throws IOException {
+        dir.toPath().register(watcher, StandardWatchEventKinds.ENTRY_CREATE, StandardWatchEventKinds.ENTRY_MODIFY, StandardWatchEventKinds.ENTRY_DELETE);
+        for (var child : LangUtil.asIterable(dir.listFiles())) {
+            if (LangUtil.isTruthy((LangUtil.isTruthy(child.isDirectory())) ? (!((boolean) Extensions.operEq(child.getName(), ".jbbmap"))) : (child.isDirectory()))) {
+                registerWatchDirs(child, watcher);
+            }
+        }
+    }
     public static void main(String[] args) {
         var verbose = false;
         var watch = false;
@@ -146,7 +164,7 @@ class JavaBB {
         while (LangUtil.isTruthy(true)) {
             try {
                 var watcher = FileSystems.getDefault().newWatchService();
-                Path.of(compDir).register(watcher, StandardWatchEventKinds.ENTRY_CREATE, StandardWatchEventKinds.ENTRY_MODIFY, StandardWatchEventKinds.ENTRY_DELETE);
+                registerWatchDirs(new File(compDir), watcher);
                 LangUtil.println(Extensions.operAdd(Extensions.operAdd("\nWatching \"", (compDir)), "\"\n"));
                 while (LangUtil.isTruthy(true)) {
                     var key = watcher.take();
@@ -154,6 +172,10 @@ class JavaBB {
                         var kind = Extensions.operAdd("", event.kind());
                         var context = event.context();
                         if (LangUtil.isTruthy((Extensions.operAdd("", (((Path) context)))).endsWith(".jbbmap"))) { continue; }
+                        if (LangUtil.isTruthy(Extensions.operEq(kind, "ENTRY_CREATE"))) {
+                            var created = (((Path) key.watchable())).resolve(((Path) context));
+                            if (LangUtil.isTruthy(Files.isDirectory(created))) { registerWatchDirs(created.toFile(), watcher); }
+                        }
                         LangUtil.println(Extensions.operAdd(Extensions.operAdd(kind, ": "), context));
                         codeMap.clear();
                         readAllToMap(compDir);
@@ -161,7 +183,7 @@ class JavaBB {
                         compileAndWriteAll(compDir, outDir);
                         if (LangUtil.isTruthy(verbose)) { LangUtil.println("Recompiled all"); }
                     }
-                    if (LangUtil.isTruthy(!LangUtil.isTruthy(key.reset()))) { break; }
+                    key.reset();
                 }
             }
             catch (Exception e) {

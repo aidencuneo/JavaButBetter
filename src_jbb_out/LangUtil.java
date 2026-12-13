@@ -81,6 +81,12 @@ public class LangUtil {
     public static <T> List<T> listOf(T ... args) {
         return new ArrayList<>(Arrays.asList(args));
     }
+    @SafeVarargs
+    public static <K, V> HashMap<K, V> mapOf(Map.Entry<K, V>... entries) {
+        var result = new HashMap<K, V>();
+        for (var entry : LangUtil.asIterable(entries)) { result.put(entry.getKey(), entry.getValue()); }
+        return result;
+    }
     public static <T> Stream<T> arrstream(T[] v) {
         return Arrays.stream(v);
     }
@@ -200,7 +206,11 @@ public class LangUtil {
         if (LangUtil.isTruthy(v == null)) { return false; }
         return v.length > 0;
     }
-    public static <T> boolean isTruthy(List<T> v) {
+    public static <T> boolean isTruthy(Collection<T> v) {
+        if (LangUtil.isTruthy(v == null)) { return false; }
+        return !v.isEmpty();
+    }
+    public static <K, V> boolean isTruthy(Map<K, V> v) {
         if (LangUtil.isTruthy(v == null)) { return false; }
         return !v.isEmpty();
     }
@@ -210,19 +220,16 @@ public class LangUtil {
         if (v instanceof Integer x) return x != 0;
         if (v instanceof Double x) return x != 0;
         if (v instanceof String x) return x == null ? false : !x.isEmpty();
-        if (v instanceof List x) return x == null ? false : !x.isEmpty();
+        if (v instanceof Collection x) return x == null ? false : !x.isEmpty();
+        if (v instanceof Map x) return x == null ? false : !x.isEmpty();
         return v != null;
     
     }
     public static <T> T[] asIterable(T[] v) {
         return v;
     }
-    public static List<Integer> asIterable(int n) {
-        var lst = new ArrayList<Integer>();
-        for (int i = 0; i < n; ++i) {
-            lst.add(i);
-        }
-        return lst;
+    public static Iterable<Integer> asIterable(int n) {
+        return () -> range(0, n, 1);
     }
     public static <T> Iterable<T> asIterable(Iterable<T> v) {
         return v;
@@ -237,75 +244,79 @@ public class LangUtil {
         return s.toCharArray();
     }
     public static String slice(String s, int start, int end, int step) {
-        start = indexConvert(start, s.length());
-        end = indexConvert(end, s.length());
+        if (LangUtil.isTruthy((LangUtil.isTruthy(s == null)) ? (s == null) : (Extensions.operEq(step, 0)))) { return ""; }
+        start = sliceIndex(start, s.length(), step);
+        end = sliceIndex(end, s.length(), step);
         if (LangUtil.isTruthy(Extensions.operEq(step, 1))) {
-            return s.substring(start, end);
+            return s.substring(start, Math.max(start, end));
         }
         var newStr = "";
-        for (int i = start; step > 0 ? (i < end) : (i > end); i += step) {
-            newStr = Extensions.operAdd(newStr, (s.charAt(i)));
+        for (long i = start; step > 0 ? (i < end) : (i > end); i += step) {
+            newStr = Extensions.operAdd(newStr, (s.charAt(((int) i))));
         }
         return newStr;
     }
     public static String slice(String s, Null start, Null end, int step) {
+        if (LangUtil.isTruthy(s == null)) { return ""; }
         return slice(s, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (0) : (Extensions.operSub(s.length(), 1)), LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (s.length()) : (Extensions.operSub(Extensions.operUnarySub(s.length()), 1)), step);
     }
     public static String slice(String s, Null start, int end, int step) {
+        if (LangUtil.isTruthy(s == null)) { return ""; }
         return slice(s, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (0) : (Extensions.operSub(s.length(), 1)), end, step);
     }
     public static String slice(String s, int start, Null end, int step) {
-        return slice(s, start, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (s.length()) : (Extensions.operUnarySub(1)), step);
-    }
-    public static <T> ArrayList<T> slice(ArrayList<T> v, int start, int end, int step) {
-        start = indexConvert(start, v.size());
-        end = indexConvert(end, v.size());
-        return new ArrayList<>(v.subList(start, end));
-    }
-    public static <T> ArrayList<T> slice(ArrayList<T> v, Null start, Null end, int step) {
-        return slice(v, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (0) : (Extensions.operSub(v.size(), 1)), LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (v.size()) : (Extensions.operSub(Extensions.operUnarySub(v.size()), 1)), step);
-    }
-    public static <T> ArrayList<T> slice(ArrayList<T> v, Null start, int end, int step) {
-        return slice(v, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (0) : (Extensions.operSub(v.size(), 1)), end, step);
-    }
-    public static <T> ArrayList<T> slice(ArrayList<T> v, int start, Null end, int step) {
-        return slice(v, start, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (v.size()) : (Extensions.operUnarySub(1)), step);
+        if (LangUtil.isTruthy(s == null)) { return ""; }
+        return slice(s, start, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (s.length()) : (Extensions.operSub(Extensions.operUnarySub(s.length()), 1)), step);
     }
     public static <T> ArrayList<T> slice(List<T> v, int start, int end, int step) {
-        start = indexConvert(start, v.size());
-        end = indexConvert(end, v.size());
+        if (LangUtil.isTruthy((LangUtil.isTruthy(v == null)) ? (v == null) : (Extensions.operEq(step, 0)))) { return new ArrayList<T>(); }
+        start = sliceIndex(start, v.size(), step);
+        end = sliceIndex(end, v.size(), step);
         var lst = new ArrayList<T>();
-        for (int i = start; step > 0 ? (i < end) : (i > end); i += step) {
-            lst.add(v.get(i));
+        for (long i = start; step > 0 ? (i < end) : (i > end); i += step) {
+            lst.add(v.get(((int) i)));
         }
         return lst;
     }
     public static <T> ArrayList<T> slice(List<T> v, Null start, Null end, int step) {
+        if (LangUtil.isTruthy(v == null)) { return new ArrayList<T>(); }
         return slice(v, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (0) : (Extensions.operSub(v.size(), 1)), LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (v.size()) : (Extensions.operSub(Extensions.operUnarySub(v.size()), 1)), step);
     }
     public static <T> ArrayList<T> slice(List<T> v, Null start, int end, int step) {
+        if (LangUtil.isTruthy(v == null)) { return new ArrayList<T>(); }
         return slice(v, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (0) : (Extensions.operSub(v.size(), 1)), end, step);
     }
     public static <T> ArrayList<T> slice(List<T> v, int start, Null end, int step) {
-        return slice(v, start, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (v.size()) : (Extensions.operUnarySub(1)), step);
+        if (LangUtil.isTruthy(v == null)) { return new ArrayList<T>(); }
+        return slice(v, start, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (v.size()) : (Extensions.operSub(Extensions.operUnarySub(v.size()), 1)), step);
     }
     public static <T> ArrayList<T> slice(T[] v, int start, int end, int step) {
-        start = indexConvert(start, v.length);
-        end = indexConvert(end, v.length);
+        if (LangUtil.isTruthy((LangUtil.isTruthy(v == null)) ? (v == null) : (Extensions.operEq(step, 0)))) { return new ArrayList<T>(); }
+        start = sliceIndex(start, v.length, step);
+        end = sliceIndex(end, v.length, step);
         var lst = new ArrayList<T>();
-        for (int i = start; step > 0 ? (i < end) : (i > end); i += step) {
-            lst.add(Extensions.operGetIndex(v, i));
+        for (long i = start; step > 0 ? (i < end) : (i > end); i += step) {
+            lst.add(Extensions.operGetIndex(v, ((int) i)));
         }
         return lst;
     }
     public static <T> ArrayList<T> slice(T[] v, Null start, Null end, int step) {
+        if (LangUtil.isTruthy(v == null)) { return new ArrayList<T>(); }
         return slice(v, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (0) : (Extensions.operSub(v.length, 1)), LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (v.length) : (Extensions.operSub(Extensions.operUnarySub(v.length), 1)), step);
     }
     public static <T> ArrayList<T> slice(T[] v, Null start, int end, int step) {
+        if (LangUtil.isTruthy(v == null)) { return new ArrayList<T>(); }
         return slice(v, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (0) : (Extensions.operSub(v.length, 1)), end, step);
     }
     public static <T> ArrayList<T> slice(T[] v, int start, Null end, int step) {
-        return slice(v, start, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (v.length) : (Extensions.operUnarySub(1)), step);
+        if (LangUtil.isTruthy(v == null)) { return new ArrayList<T>(); }
+        return slice(v, start, LangUtil.isTruthy(Extensions.operGt(step, 0)) ? (v.length) : (Extensions.operSub(Extensions.operUnarySub(v.length), 1)), step);
+    }
+    public static int sliceIndex(int index, int size, int step) {
+        index = indexConvert(index, size);
+        var low = LangUtil.isTruthy(Extensions.operLt(step, 0)) ? (Extensions.operUnarySub(1)) : (0);
+        var high = LangUtil.isTruthy(Extensions.operLt(step, 0)) ? (Extensions.operSub(size, 1)) : (size);
+        return Math.max(low, Math.min(index, high));
     }
     public static int indexConvert(int index, int size) {
         if (LangUtil.isTruthy(Extensions.operLt(index, 0))) { index = Extensions.operAdd(index, (size)); }

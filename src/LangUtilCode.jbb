@@ -268,11 +268,8 @@ bool isTruthy(object v):
 [T] T[] asIterable(T[] v):
     ret v
 
-List[Int] asIterable(int n):
-    lst = ArrayList[Int]()
-    inline(for (int i = 0; i < n; ++i))
-        lst.add(i)
-    ret lst
+Iterable[Int] asIterable(int n):
+    ret () -> range(0, n, 1)
 
 [T] Iterable[T] asIterable(Iterable[T] v):
     ret v

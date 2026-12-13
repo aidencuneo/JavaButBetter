@@ -35,7 +35,8 @@ readAllToMap(string folder):
     // Files only
     for name in files
         path = folder / name
-        codeMap[path] = readFile(path) if not File(path).isDirectory()
+        if not File(path).isDirectory()
+            codeMap[path] = readFile(path) if name.endsWith(".jbb") else ""
 
     // Folders
     for name in files
@@ -47,6 +48,7 @@ precompileAll:
     Precompiler.reset()
 
     for path in codeMap
+        next if not path.endsWith(".jbb")
         className = path.split("\\.")[0]
         codeMap[path] = Precompiler.precompileFile(className, codeMap[path])
 
@@ -62,9 +64,14 @@ compileAndWriteAll(string compDir, string outDir):
         className = name.split("\\.")[0]
         code = codeMap[path]
 
-        // Regular file (copy filename)
+        // Regular file (copy file over)
         if not name.endsWith(".jbb")
-            writeTo(outDir / barePath, code)
+            try
+                target = Path.of(outDir / barePath)
+                Files.createDirectories(target$parent)
+                Files.copy(Path.of(path), target, StandardCopyOption.REPLACE_EXISTING)
+            catch IOException e
+                e.printStackTrace()
             next
 
         // Compile this file (must be .jbb)
@@ -129,6 +136,18 @@ writeFullStdLib(string outDir):
     dir = outDir / "jbb/requests"
     writeStdLibModule("lib/requests/Requests.java", dir / "Requests.java")
 
+(IOException) registerWatchDirs(File dir, WatchService watcher):
+    dir.toPath().register(
+        watcher,
+        StandardWatchEventKinds.ENTRY_CREATE,
+        StandardWatchEventKinds.ENTRY_MODIFY,
+        StandardWatchEventKinds.ENTRY_DELETE,
+    )
+
+    for child in dir.listFiles()
+        if child.isDirectory() and child$name != ".jbbmap"
+            registerWatchDirs(child, watcher)
+
 main:
     // read all code into the map as strings
     // precompile (get regex rules)
@@ -185,11 +204,7 @@ main:
     while true
         try
             watcher = FileSystems.getDefault().newWatchService()
-            Path.of(compDir).register(
-                watcher,
-                StandardWatchEventKinds.ENTRY_CREATE,
-                StandardWatchEventKinds.ENTRY_MODIFY,
-                StandardWatchEventKinds.ENTRY_DELETE)
+            registerWatchDirs(File(compDir), watcher)
 
             println f"\nWatching \"{compDir}\"\n"
 
@@ -201,6 +216,10 @@ main:
 
                     // Skip jbbmap folder
                     next if ("" + (context as Path)).endsWith(".jbbmap")
+
+                    if kind == "ENTRY_CREATE"
+                        created = (key.watchable() as Path).resolve(context as Path)
+                        registerWatchDirs(created.toFile(), watcher) if Files.isDirectory(created)
 
                     println kind + ": " + context
 
@@ -216,6 +235,6 @@ main:
                     // writeFullStdLib(outDir)
 
                     println "Recompiled all" if verbose
-                break if !key.reset()
+                key.reset()
         catch Exception e
             e.printStackTrace()

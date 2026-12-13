@@ -340,6 +340,10 @@ string compileStatement(ArrayList[Token] tok, string out):
     elif startTok == Token.Type.CATCH
         out += "catch ("
 
+        // Declare error var
+        if len(tok) > 2 && tok[-1].type == Token.Type.ID
+            declareLocal(tok[-1].value, scope + 1)
+
         // Add all of the following tokens
         s = ""
         s += t.value + " " for t in tok[1:]

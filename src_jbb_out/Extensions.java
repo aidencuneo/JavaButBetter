@@ -462,18 +462,18 @@ public class Extensions {
         var size = Extensions.len(arr);
         var copy = Arrays.copyOf(arr, size);
         amount = Extensions.operMod(amount, (size));
-        for (var i : LangUtil.asIterable(LangUtil.range(0, size, null))) {
+        _l1:{for (var i : LangUtil.asIterable(LangUtil.range(0, size, null))) {
             Extensions.operSetIndex(copy, i, Extensions.operGetIndex(arr, Extensions.operMod((Extensions.operAdd(i, amount)), size)));
-        }
+        }}
         return copy;
     }
     public static <T> List<T> operUshl(List<T> arr, int amount) {
         var size = Extensions.len(arr);
         var copy = new ArrayList<T>(arr);
         amount = Extensions.operMod(amount, (size));
-        for (var i : LangUtil.asIterable(LangUtil.range(0, size, null))) {
+        _l1:{for (var i : LangUtil.asIterable(LangUtil.range(0, size, null))) {
             copy.set(i, Extensions.operGetIndex(arr, Extensions.operMod((Extensions.operAdd(i, amount)), size)));
-        }
+        }}
         return copy;
     }
     public static int operUshr(int a, int b) {
@@ -486,18 +486,18 @@ public class Extensions {
         var size = Extensions.len(arr);
         var copy = Arrays.copyOf(arr, size);
         amount = Extensions.operMod(amount, (size));
-        for (var i : LangUtil.asIterable(LangUtil.range(0, size, null))) {
+        _l1:{for (var i : LangUtil.asIterable(LangUtil.range(0, size, null))) {
             Extensions.operSetIndex(copy, i, Extensions.operGetIndex(arr, Extensions.operSub(i, amount)));
-        }
+        }}
         return copy;
     }
     public static <T> List<T> operUshr(List<T> arr, int amount) {
         var size = Extensions.len(arr);
         var copy = new ArrayList<T>(arr);
         amount = Extensions.operMod(amount, (size));
-        for (var i : LangUtil.asIterable(LangUtil.range(0, size, null))) {
+        _l1:{for (var i : LangUtil.asIterable(LangUtil.range(0, size, null))) {
             copy.set(i, Extensions.operGetIndex(arr, Extensions.operSub(i, amount)));
-        }
+        }}
         return copy;
     }
 }

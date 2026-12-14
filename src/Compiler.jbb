@@ -4,6 +4,7 @@ public static class Compiler
 
 // Definitions
 alias INDENT_SIZE = 4
+alias LOOPS = [Token.Type.FOR, Token.Type.WHILE, Token.Type.UNTIL]
 
 // These fields persist only for the current file
 string mainClassName = ""
@@ -80,14 +81,27 @@ CompResult compileFile(string className, string code):
             lastIndent -= INDENT_SIZE
 
             // Pop block context
-            blockContext.pop()
+            ctx = blockContext.pop()
 
-        if className == "Code"
-            println $blockContext[-2]
+            // Add extra "}" for labels
+            if ctx[0].type in LOOPS
+                // Run else statement
+                if indent == lastIndent && tok[0].type == Token.Type.ELSE
+                    blockContext.push(tok)
+                    lastIndent += INDENT_SIZE
+                    break
+                cl.code = cl.code.strip() + "}\n"
+
+            if className == "Code"
+                println ctx[:2], tok
+
+        // if className == "Code"
+        //     println $blockContext[-1]
 
         // Indentation defines scope
         scope = indent / INDENT_SIZE
         cleanLocals(scope) if scope < lastScope // Remove any out of scope locals
+        next if indent < lastIndent
 
         // Add indentation for every line
         cl.code += " ".repeat(indent + INDENT_SIZE)
@@ -124,6 +138,10 @@ CompResult compileFile(string className, string code):
         cl.code += " ".repeat(lastIndent) + "}\n"
         lastIndent -= INDENT_SIZE
 
+        // Add extra "}" for labels
+        if blockContext.pop()[0].type in LOOPS
+            cl.code = cl.code.strip() + "}\n"
+
     // Return compilation result
     return CompResult(classes, startTemplate, endTemplate, lineMap)
 
@@ -135,6 +153,10 @@ string compileStatement(ArrayList[Token] tok, string out):
     endTok = types[-1]
     f = -1
     f2 = -1
+
+    // Add labels if needed
+    if startTok in LOOPS
+        out += "_l" + scope + ":{"
 
     // Package
     if startTok == Token.Type.PACKAGE
@@ -482,7 +504,12 @@ string compileStatement(ArrayList[Token] tok, string out):
             out += "Extensions.operDel(" + compileExpr(tok[1:]) + ");"
 
     elif len(tok) == 1 && startTok == Token.Type.BREAK
-        out += "break;"
+        depth = scope
+        for ctx in blockContext
+            --depth
+            if ctx[0].type in LOOPS
+                ret out + "break _l" + depth + ";"
+        out += "break;" // Later replace with else
 
     elif len(tok) == 1 && startTok == Token.Type.CONTINUE
         out += "continue;"

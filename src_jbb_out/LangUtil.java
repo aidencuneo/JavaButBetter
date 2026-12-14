@@ -55,10 +55,10 @@ public class LangUtil {
         if (LangUtil.isTruthy((LangUtil.isTruthy(choices == null)) ? (choices == null) : (!LangUtil.isTruthy(choices.hasNext())))) { return null; }
         var res = choices.next();
         var count = 1;
-        while (LangUtil.isTruthy(choices.hasNext())) {
+        _l1:{while (LangUtil.isTruthy(choices.hasNext())) {
             var item = choices.next();
             if (LangUtil.isTruthy(Extensions.operLt(LangUtil.random(++ count), 1))) { res = item; }
-        }
+        }}
         return res;
     }
     public static <K, V> K random(Map<K, V> choices) {

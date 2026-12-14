@@ -33,13 +33,13 @@ string $title:
     ret "nothing"
 
 main:
-    println $title
+    // println $title
 
-    println {
-        5: {"a": 1, "b": 2, "c": 3},
-        10: {"z": 3, "y": 2, "x": 1},
-    }[5]
-    println something5
+    // println {
+    //     5: {"a": 1, "b": 2, "c": 3},
+    //     10: {"z": 3, "y": 2, "x": 1},
+    // }[5]
+    // println something5
 
     for 3
         if random() < 0.33
@@ -48,18 +48,23 @@ main:
     else
         println "didn't break!"
 
-    dict = {"a": 1, "b": 2, "c": 3}
-    println dict
-    dict["d"] = 4
-    println dict["d"]
-    println dict
+    for 0
+        ...
+    else
+        println "something"
 
-    c = [1, 2, 3]
-    c[0] = 5
-    println c
+    // dict = {"a": 1, "b": 2, "c": 3}
+    // println dict
+    // dict["d"] = 4
+    // println dict["d"]
+    // println dict
 
-    a = 5
-    b = 7
-    ccc = a + b
-    println f"Hello, world! I'm {{}}{a}{} + {b}. {ccc}{}!"
-    println "aiden" << "blishen" << f"cuneo"
+    // c = [1, 2, 3]
+    // c[0] = 5
+    // println c
+
+    // a = 5
+    // b = 7
+    // ccc = a + b
+    // println f"Hello, world! I'm {{}}{a}{} + {b}. {ccc}{}!"
+    // println "aiden" << "blishen" << f"cuneo"

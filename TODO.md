@@ -1,10 +1,6 @@
 - Add support for "for k, v in map"
-- Add block context
-    - context = [while, condition] when in a while loop
-    - Context is the line which defines the start of the block
-    - Might be useful for loop/else or match/case
-- Add else to while/for loops
 - Stop and/or from executing code twice
+- Add "else statement" if not done already
 - Fix [Token()] as ArrayList[Token]
     - It thinks it should be operGetIndex(ArrayList, Token)
 - Add variable swapping
@@ -38,6 +34,11 @@
 
 
 Done:
+- Add else to while/for loops
+- Add block context
+    - context = [while, condition] when in a while loop
+    - Context is the line which defines the start of the block
+    - Might be useful for loop/else or match/case
 - Add del var
     - Usually compiles to var.remove(x) when using [x], or var.clear() or equivalent
 - Add wildcard overload for strings

@@ -56,13 +56,22 @@ public class Compiler {
             while (LangUtil.isTruthy(Extensions.operLt(indent, lastIndent))) {
                 cl.code = Extensions.operAdd(cl.code, (Extensions.operAdd(" ".repeat(lastIndent), "}\n")));
                 lastIndent = Extensions.operSub(lastIndent, (4));
-                blockContext.pop();
-            }
-            if (LangUtil.isTruthy(Extensions.operEq(className, "Code"))) {
-                LangUtil.println(Extensions.operGetIndex(getBlockContext(), Extensions.operUnarySub(2)));
+                var ctx = blockContext.pop();
+                if (LangUtil.isTruthy(Extensions.operIn(Extensions.operGetIndex(ctx, 0).type, LangUtil.listOf(Token.Type.FOR, Token.Type.WHILE, Token.Type.UNTIL)))) {
+                    if (LangUtil.isTruthy((LangUtil.isTruthy(Extensions.operEq(indent, lastIndent))) ? (Extensions.operEq(Extensions.operGetIndex(tok, 0).type, Token.Type.ELSE)) : (Extensions.operEq(indent, lastIndent)))) {
+                        blockContext.push(tok);
+                        lastIndent = Extensions.operAdd(lastIndent, (4));
+                        break;
+                    }
+                    cl.code = Extensions.operAdd(cl.code.strip(), "}\n");
+                }
+                if (LangUtil.isTruthy(Extensions.operEq(className, "Code"))) {
+                    LangUtil.println(LangUtil.slice(ctx, null, 2, 1), tok);
+                }
             }
             scope = Extensions.operDiv(indent, 4);
             if (LangUtil.isTruthy(Extensions.operLt(scope, lastScope))) { cleanLocals(scope); }
+            if (LangUtil.isTruthy(Extensions.operLt(indent, lastIndent))) { continue; }
             cl.code = Extensions.operAdd(cl.code, (" ".repeat(Extensions.operAdd(indent, 4))));
             var tokCopy = new ArrayList<>(LangUtil.arrstream(LangUtil.asIterable(tok)).map(t -> (t)).toList());
             var out = compileStatement(tok, cl.code);
@@ -80,6 +89,9 @@ public class Compiler {
         while (LangUtil.isTruthy(Extensions.operGt(lastIndent, 0))) {
             cl.code = Extensions.operAdd(cl.code, (Extensions.operAdd(" ".repeat(lastIndent), "}\n")));
             lastIndent = Extensions.operSub(lastIndent, (4));
+            if (LangUtil.isTruthy(Extensions.operIn(Extensions.operGetIndex(blockContext.pop(), 0).type, LangUtil.listOf(Token.Type.FOR, Token.Type.WHILE, Token.Type.UNTIL)))) {
+                cl.code = Extensions.operAdd(cl.code.strip(), "}\n");
+            }
         }
         return new CompResult(classes, startTemplate, endTemplate, lineMap);
     }
@@ -90,6 +102,9 @@ public class Compiler {
         var endTok = Extensions.operGetIndex(types, Extensions.operUnarySub(1));
         var f = Extensions.operUnarySub(1);
         var f2 = Extensions.operUnarySub(1);
+        if (LangUtil.isTruthy(Extensions.operIn(startTok, LangUtil.listOf(Token.Type.FOR, Token.Type.WHILE, Token.Type.UNTIL)))) {
+            out = Extensions.operAdd(out, (Extensions.operAdd(Extensions.operAdd("_l", scope), ":{")));
+        }
         if (LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.PACKAGE))) {
             packagePath = "";
             for (var t : LangUtil.asIterable(LangUtil.slice(tok, 1, null, 1))) { packagePath = Extensions.operAdd(packagePath, (t.value)); }
@@ -345,6 +360,13 @@ public class Compiler {
             }
         }
         else if (LangUtil.isTruthy((LangUtil.isTruthy(Extensions.operEq(Extensions.len(tok), 1))) ? (Extensions.operEq(startTok, Token.Type.BREAK)) : (Extensions.operEq(Extensions.len(tok), 1)))) {
+            var depth = scope;
+            for (var ctx : LangUtil.asIterable(blockContext)) {
+                -- depth;
+                if (LangUtil.isTruthy(Extensions.operIn(Extensions.operGetIndex(ctx, 0).type, LangUtil.listOf(Token.Type.FOR, Token.Type.WHILE, Token.Type.UNTIL)))) {
+                    return Extensions.operAdd(Extensions.operAdd(Extensions.operAdd(out, "break _l"), depth), ";");
+                }
+            }
             out = Extensions.operAdd(out, ("break;"));
         }
         else if (LangUtil.isTruthy((LangUtil.isTruthy(Extensions.operEq(Extensions.len(tok), 1))) ? (Extensions.operEq(startTok, Token.Type.CONTINUE)) : (Extensions.operEq(Extensions.len(tok), 1)))) {

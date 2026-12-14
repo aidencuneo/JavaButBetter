@@ -14,12 +14,12 @@ string packagePath = ""
 LinkedHashMap[string, Class] classes = LinkedHashMap[.]()
 HashMap[string, Int] locals = {} // name -> scope
 LinkedHashMap[Int, Int] lineMap = LinkedHashMap[.]()
+ArrayDeque[ArrayList[Token]] blockContext = ArrayDeque[.]() // What block are we in right now? (while, if, method, etc.)
 
 int nextTempVar = 0
 int indent = 0
 int scope = 0
 bool defaultStatic = false
-ArrayDeque[ArrayList[Token]] blockContext = ArrayDeque[.]() // What block are we in right now? (while, if, method, etc.)
 
 Class getOrCreateClass(string name):
     if !classes.containsKey(name)
@@ -28,13 +28,7 @@ Class getOrCreateClass(string name):
     ret classes.get(currentClass)
 
 ArrayList[Token] $blockContext:
-    // ret blockContext.peek() or [Token()]
-    ctx = blockContext.peek()
-    unless ctx
-        ArrayList[Token] lst = ArrayList[Token]()
-        lst.add(Token())
-        ret lst
-    ret ctx
+    ret blockContext.peek() or [Token()]
 
 CompResult compileFile(string className, string code):
     // Allow all methods to use these variables
@@ -47,6 +41,7 @@ CompResult compileFile(string className, string code):
     classes = LinkedHashMap[.]()
     locals = {}
     lineMap = LinkedHashMap[.]()
+    blockContext = ArrayDeque[.]()
 
     nextTempVar = 0
     defaultStatic = false
@@ -54,6 +49,7 @@ CompResult compileFile(string className, string code):
     lines = Tokeniser.splitFile(code)
     lastIndent = 0
     lastScope = 0
+    lastTok = ArrayList[Token]()
 
     for i in len(lines)
         cl = getOrCreateClass(currentClass)
@@ -76,7 +72,7 @@ CompResult compileFile(string className, string code):
             cl.code += " {\n"
 
             // Push block context
-            blockContext.push(tok)
+            blockContext.push(lastTok)
 
         while indent < lastIndent
             // Close block
@@ -86,6 +82,9 @@ CompResult compileFile(string className, string code):
             // Pop block context
             blockContext.pop()
 
+        if className == "Code"
+            println $blockContext[-2]
+
         // Indentation defines scope
         scope = indent / INDENT_SIZE
         cleanLocals(scope) if scope < lastScope // Remove any out of scope locals
@@ -94,6 +93,7 @@ CompResult compileFile(string className, string code):
         cl.code += " ".repeat(indent + INDENT_SIZE)
 
         // Add compiled statement
+        tokCopy = [t for t in tok] // Save for next line
         out = compileStatement(tok, cl.code)
         cl = getOrCreateClass(currentClass)
         cl.code = out + "\n"
@@ -114,6 +114,7 @@ CompResult compileFile(string className, string code):
 
         lastIndent = indent
         lastScope = scope
+        lastTok = tokCopy
 
     // After the final line of a class, reset indentation
     cl = getOrCreateClass(currentClass)

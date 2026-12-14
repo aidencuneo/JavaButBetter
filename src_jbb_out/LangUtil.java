@@ -78,7 +78,7 @@ public class LangUtil {
         return String.format("%f", v);
     }
     @SafeVarargs
-    public static <T> List<T> listOf(T ... args) {
+    public static <T> ArrayList<T> listOf(T ... args) {
         return new ArrayList<>(Arrays.asList(args));
     }
     @SafeVarargs
@@ -217,8 +217,9 @@ public class LangUtil {
     public static boolean isTruthy(Object v) {
         
         if (v instanceof Boolean x) return x;
-        if (v instanceof Integer x) return x != 0;
-        if (v instanceof Double x) return x != 0;
+        if (v instanceof Byte || v instanceof Short || v instanceof Integer || v instanceof Long || v instanceof Float || v instanceof Double)
+            return ((Number) v).doubleValue() != 0;
+        if (v != null && v.getClass().isArray()) return Array.getLength(v) > 0;
         if (v instanceof String x) return x == null ? false : !x.isEmpty();
         if (v instanceof Collection x) return x == null ? false : !x.isEmpty();
         if (v instanceof Map x) return x == null ? false : !x.isEmpty();

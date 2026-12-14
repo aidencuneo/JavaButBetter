@@ -41,6 +41,13 @@ main:
     }[5]
     println something5
 
+    for 3
+        if random() < 0.33
+            println "broke ..."
+            break
+    else
+        println "didn't break!"
+
     dict = {"a": 1, "b": 2, "c": 3}
     println dict
     dict["d"] = 4

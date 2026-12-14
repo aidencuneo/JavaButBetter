@@ -11,11 +11,11 @@ public class Compiler {
     public static LinkedHashMap<String, Class> classes = new LinkedHashMap<>();
     public static HashMap<String, Integer> locals = (new HashMap<>(LangUtil.mapOf()));
     public static LinkedHashMap<Integer, Integer> lineMap = new LinkedHashMap<>();
+    public static ArrayDeque<ArrayList<Token>> blockContext = new ArrayDeque<>();
     public static int nextTempVar = 0;
     public static int indent = 0;
     public static int scope = 0;
     public static boolean defaultStatic = false;
-    public static ArrayDeque<ArrayList<Token>> blockContext = new ArrayDeque<>();
     public static Class getOrCreateClass(String name) {
         if (LangUtil.isTruthy(!LangUtil.isTruthy(classes.containsKey(name)))) {
             classes.put(name, new Class(name));
@@ -23,13 +23,7 @@ public class Compiler {
         return classes.get(currentClass);
     }
     public static ArrayList<Token> getBlockContext() {
-        var ctx = blockContext.peek();
-        if (!(LangUtil.isTruthy(ctx))) {
-            ArrayList<Token> lst = new ArrayList<Token>();
-            lst.add(new Token());
-            return lst;
-        }
-        return ctx;
+        return (LangUtil.isTruthy(blockContext.peek())) ? (blockContext.peek()) : (LangUtil.listOf(new Token()));
     }
     public static CompResult compileFile(String className, String code) {
         mainClassName = className;
@@ -39,11 +33,13 @@ public class Compiler {
         classes = new LinkedHashMap<>();
         locals = (new HashMap<>(LangUtil.mapOf()));
         lineMap = new LinkedHashMap<>();
+        blockContext = new ArrayDeque<>();
         nextTempVar = 0;
         defaultStatic = false;
         var lines = Tokeniser.splitFile(code);
         var lastIndent = 0;
         var lastScope = 0;
+        var lastTok = new ArrayList<Token>();
         for (var i : LangUtil.asIterable(Extensions.len(lines))) {
             var cl = getOrCreateClass(currentClass);
             var tok = Tokeniser.tokLine(Extensions.operGetIndex(lines, i), true);
@@ -55,16 +51,20 @@ public class Compiler {
                 lastIndent = Extensions.operAdd(lastIndent, (4));
                 cl.code = cl.code.trim();
                 cl.code = Extensions.operAdd(cl.code, (" {\n"));
-                blockContext.push(tok);
+                blockContext.push(lastTok);
             }
             while (LangUtil.isTruthy(Extensions.operLt(indent, lastIndent))) {
                 cl.code = Extensions.operAdd(cl.code, (Extensions.operAdd(" ".repeat(lastIndent), "}\n")));
                 lastIndent = Extensions.operSub(lastIndent, (4));
                 blockContext.pop();
             }
+            if (LangUtil.isTruthy(Extensions.operEq(className, "Code"))) {
+                LangUtil.println(Extensions.operGetIndex(getBlockContext(), Extensions.operUnarySub(2)));
+            }
             scope = Extensions.operDiv(indent, 4);
             if (LangUtil.isTruthy(Extensions.operLt(scope, lastScope))) { cleanLocals(scope); }
             cl.code = Extensions.operAdd(cl.code, (" ".repeat(Extensions.operAdd(indent, 4))));
+            var tokCopy = new ArrayList<>(LangUtil.arrstream(LangUtil.asIterable(tok)).map(t -> (t)).toList());
             var out = compileStatement(tok, cl.code);
             cl = getOrCreateClass(currentClass);
             cl.code = Extensions.operAdd(out, "\n");
@@ -74,6 +74,7 @@ public class Compiler {
             Extensions.operSetIndex(lineMap, i, javaLine);
             lastIndent = indent;
             lastScope = scope;
+            lastTok = tokCopy;
         }
         var cl = getOrCreateClass(currentClass);
         while (LangUtil.isTruthy(Extensions.operGt(lastIndent, 0))) {

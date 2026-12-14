@@ -1,4 +1,16 @@
 - Add support for "for k, v in map"
+- Add block context
+    - context = [while, condition] when in a while loop
+    - Context is the line which defines the start of the block
+    - Might be useful for loop/else or match/case
+- Add else to while/for loops
+- Stop and/or from executing code twice
+- Fix [Token()] as ArrayList[Token]
+    - It thinks it should be operGetIndex(ArrayList, Token)
+- Add variable swapping
+    - a, b = b, a
+- Add list unpacking
+    - a, b, c = [1, 2, 3]
 - Add match statements and expressions
     - Use "|" or "case"
     - "=>" for one line or an indented block for multiple lines

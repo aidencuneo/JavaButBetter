@@ -7,6 +7,6 @@
         "**/Thumbs.db": true
     },
     "hide-files.files": [],
-    "jbb-lint.jbbPath": "src_jbb",
-    "jbb-lint.javaPath": "src_jbb_out"
+    "jbb-lint.jbbPath": "src",
+    "jbb-lint.javaPath": "src_out"
 }

@@ -19,6 +19,22 @@ int nextTempVar = 0
 int indent = 0
 int scope = 0
 bool defaultStatic = false
+ArrayDeque[ArrayList[Token]] blockContext = ArrayDeque[.]() // What block are we in right now? (while, if, method, etc.)
+
+Class getOrCreateClass(string name):
+    if !classes.containsKey(name)
+        classes.put(name, Class(name))
+
+    ret classes.get(currentClass)
+
+ArrayList[Token] $blockContext:
+    // ret blockContext.peek() or [Token()]
+    ctx = blockContext.peek()
+    unless ctx
+        ArrayList[Token] lst = ArrayList[Token]()
+        lst.add(Token())
+        ret lst
+    ret ctx
 
 CompResult compileFile(string className, string code):
     // Allow all methods to use these variables
@@ -59,10 +75,16 @@ CompResult compileFile(string className, string code):
             cl.code .= trim()
             cl.code += " {\n"
 
+            // Push block context
+            blockContext.push(tok)
+
         while indent < lastIndent
             // Close block
             cl.code += " ".repeat(lastIndent) + "}\n"
             lastIndent -= INDENT_SIZE
+
+            // Pop block context
+            blockContext.pop()
 
         // Indentation defines scope
         scope = indent / INDENT_SIZE
@@ -103,12 +125,6 @@ CompResult compileFile(string className, string code):
 
     // Return compilation result
     return CompResult(classes, startTemplate, endTemplate, lineMap)
-
-Class getOrCreateClass(string name):
-    if !classes.containsKey(name)
-        classes.put(name, new Class(name))
-
-    return classes.get(currentClass)
 
 string compileStatement(ArrayList[Token] tok, string out):
     return "" if !tok

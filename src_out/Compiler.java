@@ -15,6 +15,22 @@ public class Compiler {
     public static int indent = 0;
     public static int scope = 0;
     public static boolean defaultStatic = false;
+    public static ArrayDeque<ArrayList<Token>> blockContext = new ArrayDeque<>();
+    public static Class getOrCreateClass(String name) {
+        if (LangUtil.isTruthy(!LangUtil.isTruthy(classes.containsKey(name)))) {
+            classes.put(name, new Class(name));
+        }
+        return classes.get(currentClass);
+    }
+    public static ArrayList<Token> getBlockContext() {
+        var ctx = blockContext.peek();
+        if (!(LangUtil.isTruthy(ctx))) {
+            ArrayList<Token> lst = new ArrayList<Token>();
+            lst.add(new Token());
+            return lst;
+        }
+        return ctx;
+    }
     public static CompResult compileFile(String className, String code) {
         mainClassName = className;
         currentClass = className;
@@ -39,10 +55,12 @@ public class Compiler {
                 lastIndent = Extensions.operAdd(lastIndent, (4));
                 cl.code = cl.code.trim();
                 cl.code = Extensions.operAdd(cl.code, (" {\n"));
+                blockContext.push(tok);
             }
             while (LangUtil.isTruthy(Extensions.operLt(indent, lastIndent))) {
                 cl.code = Extensions.operAdd(cl.code, (Extensions.operAdd(" ".repeat(lastIndent), "}\n")));
                 lastIndent = Extensions.operSub(lastIndent, (4));
+                blockContext.pop();
             }
             scope = Extensions.operDiv(indent, 4);
             if (LangUtil.isTruthy(Extensions.operLt(scope, lastScope))) { cleanLocals(scope); }
@@ -63,12 +81,6 @@ public class Compiler {
             lastIndent = Extensions.operSub(lastIndent, (4));
         }
         return new CompResult(classes, startTemplate, endTemplate, lineMap);
-    }
-    public static Class getOrCreateClass(String name) {
-        if (LangUtil.isTruthy(!LangUtil.isTruthy(classes.containsKey(name)))) {
-            classes.put(name, new Class(name));
-        }
-        return classes.get(currentClass);
     }
     public static String compileStatement(ArrayList<Token> tok, String out) {
         if (LangUtil.isTruthy(!LangUtil.isTruthy(tok))) { return ""; }

@@ -77,7 +77,7 @@ public class LangUtil {
         return String.format("%f", v);
     }
     @SafeVarargs
-    public static <T> List<T> listOf(T ... args) {
+    public static <T> ArrayList<T> listOf(T ... args) {
         return new ArrayList<>(Arrays.asList(args));
     }
     @SafeVarargs

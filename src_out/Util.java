@@ -6,7 +6,7 @@ public class Util {
         if (LangUtil.isTruthy(Extensions.operLt(index, 0))) { index = Extensions.operAdd(index, (size)); }
         return index;
     }
-    public static T get(ArrayList<T> lst, int index) throws T {
+    public static <T> T get(ArrayList<T> lst, int index) {
         try {
             index = indexConvert(index, lst.size());
             return lst.get(index);
@@ -15,7 +15,7 @@ public class Util {
             return null;
         }
     }
-    public static ArrayList<T> select(ArrayList<T> lst, int start, int end) throws T {
+    public static <T> ArrayList<T> select(ArrayList<T> lst, int start, int end) {
         try {
             start = indexConvert(start, lst.size());
             end = indexConvert(end, lst.size());
@@ -25,7 +25,7 @@ public class Util {
             return new ArrayList<T>();
         }
     }
-    public static ArrayList<T> select(ArrayList<T> lst, int start) throws T {
+    public static <T> ArrayList<T> select(ArrayList<T> lst, int start) {
         return select(lst, start, lst.size());
     }
     public static String select(String str, int start, int end) {
@@ -41,7 +41,7 @@ public class Util {
     public static String select(String str, int start) {
         return select(str, start, str.length());
     }
-    public static String d(ArrayList<T> s) throws T {
+    public static <T> String d(ArrayList<T> s) {
         if (LangUtil.isTruthy(!LangUtil.isTruthy(s))) { return "[]"; }
         var out = "[";
         for (var e : LangUtil.asIterable(s)) { out = Extensions.operAdd(out, (Extensions.operAdd(e, " "))); }

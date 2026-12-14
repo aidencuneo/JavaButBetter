@@ -92,7 +92,7 @@ string roundstr(double v):
 
 // listOf
 @SafeVarargs
-[T] List[T] listOf(T ... args):
+[T] ArrayList[T] listOf(T ... args):
     return ArrayList[.](Arrays.asList(args))
 
 @SafeVarargs

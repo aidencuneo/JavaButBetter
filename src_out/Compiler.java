@@ -182,7 +182,12 @@ public class Compiler {
             if (LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.UNLESS))) { out = Extensions.operAdd(out, ("if (!(")); }
             if (LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.WHILE))) { out = Extensions.operAdd(out, ("while (")); }
             if (LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.UNTIL))) { out = Extensions.operAdd(out, ("while (!(")); }
-            if (LangUtil.isTruthy(!((boolean) Extensions.operEq(startTok, Token.Type.ELSE)))) {
+            if (LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.ELSE))) {
+                out = Extensions.operAdd(out, ("{ "));
+                out = compileStatement(LangUtil.slice(tok, 1, null, 1), out);
+                out = Extensions.operAdd(out, (" }"));
+            }
+            else {
                 out = Extensions.operAdd(out, ("LangUtil.isTruthy("));
                 out = Extensions.operAdd(out, (compileExpr(LangUtil.slice(tok, 1, null, 1))));
                 out = Extensions.operAdd(out, ("))"));

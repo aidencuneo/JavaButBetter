@@ -53,6 +53,10 @@ main:
     else
         println "something"
 
+    if random() < 0.5
+        println "A"
+    else println "B"
+
     // dict = {"a": 1, "b": 2, "c": 3}
     // println dict
     // dict["d"] = 4

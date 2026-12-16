@@ -272,7 +272,11 @@ string compileStatement(ArrayList[Token] tok, string out):
         out += "while (" if startTok == Token.Type.WHILE
         out += "while (!(" if startTok == Token.Type.UNTIL
 
-        if startTok != Token.Type.ELSE
+        if startTok == Token.Type.ELSE
+            out += "{ "
+            out = compileStatement(tok[1:], out)
+            out += " }"
+        else
             out += "LangUtil.isTruthy("
             out += compileExpr(tok[1:])
             out += "))"

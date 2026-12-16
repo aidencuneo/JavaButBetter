@@ -31,6 +31,10 @@ public class Code {
         }
             LangUtil.println("something");
         }
+        if (LangUtil.isTruthy(Extensions.operLt(LangUtil.random(), 0.5f))) {
+            LangUtil.println("A");
+        }
+        else { LangUtil.println("B"); }
     }
 }
 

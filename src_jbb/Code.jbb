@@ -53,9 +53,9 @@ main:
     else
         println "something"
 
-    if random() < 0.5
-        println "A"
-    else println "B"
+    for p in [0, 1, 2, 3]
+        only p
+        println p
 
     // dict = {"a": 1, "b": 2, "c": 3}
     // println dict

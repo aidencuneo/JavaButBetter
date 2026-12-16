@@ -1,7 +1,5 @@
 - Add support for "for k, v in map"
 - Stop and/or from executing code twice
-- Make "only" skip loop iterations when in a loop
-    - for p in players, only p -> next unless p
 - Fix [Token()] as ArrayList[Token]
     - It thinks it should be operGetIndex(ArrayList, Token)
 - Add variable swapping
@@ -35,6 +33,8 @@
 
 
 Done:
+- Make "only" skip loop iterations when in a loop
+    - for p in players, only p -> next unless p
 - Add single line else statements
     - "else println something"
 - Add else to while/for loops

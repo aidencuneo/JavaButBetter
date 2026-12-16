@@ -31,10 +31,10 @@ public class Code {
         }
             LangUtil.println("something");
         }
-        if (LangUtil.isTruthy(Extensions.operLt(LangUtil.random(), 0.5f))) {
-            LangUtil.println("A");
-        }
-        else { LangUtil.println("B"); }
+        _l1:{for (var p : LangUtil.asIterable(LangUtil.listOf(0, 1, 2, 3))) {
+            if (!LangUtil.isTruthy(p)) continue;
+            LangUtil.println(p);
+        }}
     }
 }
 

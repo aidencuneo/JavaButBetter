@@ -260,11 +260,17 @@ public class Compiler {
             }
         }
         else if (LangUtil.isTruthy((LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.ONLY))) ? (Extensions.operGt(Extensions.len(tok), 1)) : (Extensions.operEq(startTok, Token.Type.ONLY)))) {
-            f = findTokenType(tok, Token.Type.ELSE);
-            var cond = LangUtil.isTruthy(!((boolean) Extensions.operEq(f, Extensions.operUnarySub(1)))) ? (compileExpr(LangUtil.slice(tok, 1, f, 1))) : (compileExpr(LangUtil.slice(tok, 1, null, 1)));
-            out = Extensions.operAdd(out, (Extensions.operAdd(Extensions.operAdd("if (!LangUtil.isTruthy(", cond), ")) return")));
-            if (LangUtil.isTruthy(!((boolean) Extensions.operEq(f, Extensions.operUnarySub(1))))) { out = Extensions.operAdd(out, (Extensions.operAdd(" ", compileExpr(LangUtil.slice(tok, Extensions.operAdd(f, 1), null, 1))))); }
-            out = Extensions.operAdd(out, (";"));
+            if (LangUtil.isTruthy(Extensions.operIn(Extensions.operGetIndex(getBlockContext(), 0).type, LangUtil.listOf(Token.Type.FOR, Token.Type.WHILE, Token.Type.UNTIL)))) {
+                var cond = compileExpr(LangUtil.slice(tok, 1, null, 1));
+                out = Extensions.operAdd(out, (Extensions.operAdd(Extensions.operAdd("if (!LangUtil.isTruthy(", cond), ")) continue;")));
+            }
+            else {
+                f = findTokenType(tok, Token.Type.ELSE);
+                var cond = LangUtil.isTruthy(!((boolean) Extensions.operEq(f, Extensions.operUnarySub(1)))) ? (compileExpr(LangUtil.slice(tok, 1, f, 1))) : (compileExpr(LangUtil.slice(tok, 1, null, 1)));
+                out = Extensions.operAdd(out, (Extensions.operAdd(Extensions.operAdd("if (!LangUtil.isTruthy(", cond), ")) return")));
+                if (LangUtil.isTruthy(!((boolean) Extensions.operEq(f, Extensions.operUnarySub(1))))) { out = Extensions.operAdd(out, (Extensions.operAdd(" ", compileExpr(LangUtil.slice(tok, Extensions.operAdd(f, 1), null, 1))))); }
+                out = Extensions.operAdd(out, (";"));
+            }
         }
         else if (LangUtil.isTruthy(Extensions.operEq(startTok, Token.Type.TRY))) {
             out = Extensions.operAdd(out, ("try "));

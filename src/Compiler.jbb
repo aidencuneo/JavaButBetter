@@ -365,11 +365,18 @@ string compileStatement(ArrayList[Token] tok, string out):
 
     // Only
     elif startTok == Token.Type.ONLY && len(tok) > 1
-        f = findTokenType(tok, Token.Type.ELSE)
-        cond = compileExpr(tok[1:f]) if f != -1 else compileExpr(tok[1:])
-        out += "if (!LangUtil.isTruthy(" + cond + ")) return"
-        out += " " + compileExpr(tok[f + 1:]) if f != -1
-        out += ";"
+        // In loops, continue if condition false
+        if $blockContext[0].type in LOOPS
+            cond = compileExpr(tok[1:])
+            out += "if (!LangUtil.isTruthy(" + cond + ")) continue;"
+
+        // Otherwise return if condition false
+        else
+            f = findTokenType(tok, Token.Type.ELSE)
+            cond = compileExpr(tok[1:f]) if f != -1 else compileExpr(tok[1:])
+            out += "if (!LangUtil.isTruthy(" + cond + ")) return"
+            out += " " + compileExpr(tok[f + 1:]) if f != -1
+            out += ";"
 
     // Try
     elif startTok == Token.Type.TRY
